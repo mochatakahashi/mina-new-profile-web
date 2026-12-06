@@ -1,12 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="home">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Rodmina Jhoy Ibe | Portfolio</title>
+    <meta name="description" content="Rodmina Jhoy Ibe: IT student, aspiring Solutions Architect, and Lead & President of AWS Student Builder Group – Asia Pacific College.">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0b0820">
     <link rel="icon" type="image/jpeg" href="images/my-photo.jpg">
+
+    <!-- Old one-page links (e.g. /#gallery) moved to their own pages: forward them before anything loads -->
+    <script>
+(function () {
+  var moved = { about: 'about.html', tech: 'about.html#tech', certificates: 'about.html#certificates', hobbies: 'about.html#hobbies',
+    leadership: 'experience.html', ambassadorship: 'experience.html#ambassadorship', 'side-quests': 'experience.html#side-quests',
+    articles: 'articles.html', gallery: 'gallery.html' };
+  var key = location.hash.slice(1);
+  if (!Object.prototype.hasOwnProperty.call(moved, key)) return;      /* own keys only (not #constructor etc.) */
+  var to = moved[key], i = to.indexOf('#');
+  location.replace(i < 0 ? to + location.search : to.slice(0, i) + location.search + to.slice(i));   /* keep ?theme / ?fx */
+})();
+    </script>
 
     <!-- Import map MUST come before the boot script (boot may add a modulepreload) -->
     <script type="importmap">
@@ -58,7 +72,7 @@
     finePointer: fine, isTouch: !fine, tier: tier, lowPower: tier === 'low' || tier === 'off',
     dprCap: { high: 1.75, mid: 1.5, low: 1.25, off: 1 }[tier], debug: !!flags.debug,
     params: { fx: q.get('fx'), motion: motionParam, theme: qt },
-    bp: { xs: 360, sm: 480, md: 640, tablet: 768, lg: 1024, nav: 1100, xl: 1200, xxl: 1440 },
+    bp: { xs: 360, sm: 480, md: 640, tablet: 768, lg: 1024, nav: 768, xl: 1200, xxl: 1440 },
     state: { section: 'home', theme: theme, overlay: null, overlayId: null, chatOpen: false, introDone: false },
     pointer: { x: w.innerWidth / 2, y: w.innerHeight / 2, nx: 0, ny: 0, type: 'mouse', moved: false, t: 0, tapX: -1, tapY: -1 },
     scroll: { y: w.scrollY || 0, p: 0, vy: 0, dir: 1, scrolling: false, max: 1 },
@@ -104,7 +118,7 @@
   if (!enabled) cl.add('fx-off');
   if (reduced) cl.add('fx-reduced'); else if (enabled) cl.add('fx-motion');
   if (enabled && !reduced && !flags.noreveal) cl.add('fx-reveal');
-  if (enabled && !reduced && !location.hash && !sget('fx-intro-seen')) { cl.add('fx-intro'); sset('fx-intro-seen', '1'); }
+  if (enabled && !reduced && !location.hash && de.getAttribute('data-page') === 'home' && !sget('fx-intro-seen')) { cl.add('fx-intro'); sset('fx-intro-seen', '1'); }   /* the intro plays on Home only */
   if (FX.debug) cl.add('fx-debug');
 
   /* Warm three.js only when 3D may be used (no WebGL probe here, to keep boot cheap) */
@@ -188,23 +202,19 @@
         <div class="fx-bg-grain"></div>
     </div>
 
-    <!-- Fixed Navigation -->
+
+    <!-- Fixed Navigation (one link per page; Contact is on every page) -->
     <!-- Dims the page behind the phone menu; tapping it closes the menu (script.js) -->
     <div class="nav-scrim" hidden></div>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="nav-container">
-            <div class="logo">RJI</div>
+            <a class="logo" href="./" aria-label="Rodmina Jhoy Ibe, home">RJI</a>
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link active"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
-                <li><a href="#about" class="nav-link"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
-                <li><a href="#tech" class="nav-link"><i class="fas fa-laptop-code" aria-hidden="true"></i><span>Tech Stack</span></a></li>
-                <li><a href="#leadership" class="nav-link"><i class="fas fa-users" aria-hidden="true"></i><span>Leadership</span></a></li>
-                <li><a href="#ambassadorship" class="nav-link"><i class="fas fa-medal" aria-hidden="true"></i><span>Ambassadorship</span></a></li>
-                <li><a href="#side-quests" class="nav-link"><i class="fas fa-compass" aria-hidden="true"></i><span>Side Quests</span></a></li>
-                <li><a href="#articles" class="nav-link"><i class="fas fa-pen-nib" aria-hidden="true"></i><span>Articles</span></a></li>
-                <li><a href="#certificates" class="nav-link"><i class="fas fa-certificate" aria-hidden="true"></i><span>Certificates</span></a></li>
-                <li><a href="#hobbies" class="nav-link"><i class="fas fa-heart" aria-hidden="true"></i><span>Hobbies</span></a></li>
-                <li><a href="#gallery" class="nav-link"><i class="fas fa-images" aria-hidden="true"></i><span>Gallery</span></a></li>
+                <li><a href="./" class="nav-link active" aria-current="page"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
+                <li><a href="experience.html" class="nav-link"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Experience</span></a></li>
+                <li><a href="articles.html" class="nav-link"><i class="fas fa-pen-nib" aria-hidden="true"></i><span>Articles</span></a></li>
+                <li><a href="gallery.html" class="nav-link"><i class="fas fa-images" aria-hidden="true"></i><span>Gallery</span></a></li>
                 <li><a href="#contact" class="nav-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
             </ul>
             <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
@@ -239,7 +249,7 @@
             <p class="subtitle">IT Student | Aspiring Solutions Architect | Ambassador</p>
             <div class="hero-buttons">
                 <a href="#contact" class="btn btn-primary">Get in Touch</a>
-                <a href="#about" class="btn btn-secondary">Learn More</a>
+                <a href="about.html" class="btn btn-secondary">Learn More</a>
             </div>
         </div>
         <div class="scroll-indicator">
@@ -248,486 +258,67 @@
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section" data-fx-mood="violet">
+    <!-- Highlights: a short tour; each card leads to its own page -->
+    <section id="highlights" class="section" data-fx-mood="violet">
         <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">01</span>Who I am</p>
-            <h2 class="section-title">About Me</h2>
-            <div class="bento-grid about-grid">
-                <div class="bento-card large">
-                    <div class="card-icon"><i class="fas fa-user"></i></div>
-                    <h3>Introduction</h3>
-                    <p>Hello! I'm Rodmina Jhoy Ibe, an enthusiastic IT student with a passion for solutions architecture and technology innovation. I thrive on learning new technologies and applying them to create meaningful solutions. As an ambassador for various tech communities, I enjoy sharing knowledge and fostering collaboration among tech enthusiasts.</p>
-                    <p>My journey in tech is driven by curiosity and a commitment to continuous learning. I believe in the power of technology to transform lives and am dedicated to staying at the forefront of innovation.</p>
-                </div>
-                <div class="bento-card accent">
-                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h3>Education</h3>
-                    <p><strong>Information Technology</strong></p>
-                    <p>Currently pursuing my degree with focus on Cloud Computing, Web Development, and Software Engineering</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
-                    <h3>Goal</h3>
-                    <p>To become a skilled solutions architect and contribute to innovative tech solutions that make a difference</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tech Stack Section -->
-    <section id="tech" class="section bg-alt" data-fx-mood="violet">
-        <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">02</span>Tools I use</p>
-            <h2 class="section-title">Tech Stack</h2>
-            <div class="bento-grid tech-grid">
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
-                    <h3>Frontend</h3>
-                    <div class="tech-tags">
-                        <span class="tech-tag">HTML</span>
-                        <span class="tech-tag">CSS</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">TypeScript</span>
-                    </div>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-server"></i></div>
-                    <h3>Backend</h3>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">SQL</span>
-                    </div>
-                </div>
-                <div class="bento-card large-horizontal">
-                    <div class="card-icon"><i class="fas fa-cloud"></i></div>
-                    <h3>DevOps & Cloud</h3>
-                    <div class="tech-tags">
-                        <span class="tech-tag">AWS</span>
-                        <span class="tech-tag">Azure</span>
-                        <span class="tech-tag">GitHub Actions</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Leadership & Activities Section -->
-    <section id="leadership" class="section" data-fx-mood="magenta">
-        <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">03</span>Community</p>
-            <h2 class="section-title">Leadership & Activities</h2>
-            <div class="bento-grid leadership-grid">
-                <div class="bento-card accent leadership-expandable" id="leadership-card">
-                    <div class="card-icon"><i class="fas fa-users"></i></div>
-                    <h3>Community Leadership</h3>
-                    <p>Active in organizing tech events and workshops, mentoring fellow students, and fostering collaborative learning environments</p>
-                    <button type="button" class="expand-button" id="open-leadership-modal" aria-haspopup="dialog">
-                        <span>See More</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-                <div class="bento-card large leadership-expandable">
-                    <div class="card-icon"><i class="fas fa-rocket"></i></div>
-                    <h3>Industry Engagement</h3>
-                    <p>Expanding technical skills and exploring emerging technologies through active participation in hackathons, workshops, and community meetups.</p>
-                    <button type="button" class="expand-button" id="open-industry-modal" aria-haspopup="dialog">
-                        <span>See More</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Industry Engagement Modal -->
-    <div class="modal" id="industry-modal" role="dialog" aria-modal="true" aria-labelledby="industry-modal-title" aria-hidden="true">
-        <div class="modal-overlay" id="industry-modal-overlay"></div>
-        <div class="modal-content">
-            <button type="button" class="modal-close" id="close-industry-modal" aria-label="Close">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-header">
-                <div class="modal-icon"><i class="fas fa-rocket"></i></div>
-                <h2 id="industry-modal-title">Industry Engagement Experience</h2>
-            </div>
-            <div class="modal-body">
-                <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-trophy"></i> Major Milestones (Hackathons & Competitions)</h3>
-                
-                <div class="experience-item highlight">
-                    <h4><i class="fas fa-code"></i> Cursor Meetup Philippines (EP02) | My First Hackathon</h4>
-                    <p class="experience-period">October 11, 2025</p>
-                    <p class="experience-role">Role: Participant / Builder</p>
-                    <p style="margin-top: 0.5rem;"><strong>Tech Stack:</strong> AI-augmented development (Cursor)</p>
-                    <p style="margin-top: 0.75rem; margin-bottom: 0.5rem;"><strong>Highlights:</strong></p>
-                    <ul>
-                        <li>Participated in the "Builders Showcase" and hackathon segments</li>
-                        <li>Explored AI-native development tools and models</li>
-                        <li>Built alongside the Cursor team and local developer community</li>
-                    </ul>
-                </div>
-                
-                <div class="experience-item highlight">
-                    <h4><i class="fab fa-facebook"></i> Build Club Manila x Meta: Inside the Llama Lab | Team Hackathon</h4>
-                    <p class="experience-period">November 8, 2025</p>
-                    <p class="experience-role">Role: Team Participant</p>
-                    <p style="margin-top: 0.5rem;"><strong>Scope:</strong> Fast-paced 2-hour hackathon</p>
-                    <p style="margin-top: 0.5rem;"><strong>Tech Stack:</strong> Meta Llama 3, Python, LLM APIs</p>
-                    <p style="margin-top: 0.75rem; margin-bottom: 0.5rem;"><strong>Highlights:</strong></p>
-                    <ul>
-                        <li>Hands-on workshop with Machine Learning Engineers from Thinking Machines</li>
-                        <li>Deployed AI at scale concepts</li>
-                        <li>Worked in a team environment under time pressure to ship a prototype</li>
-                    </ul>
-                </div>
-
-                <h3 style="color: var(--primary); margin: 2rem 0 1rem;"><i class="fas fa-cloud"></i> Cloud & Technical Skills (Upskilling)</h3>
-                <p style="margin-bottom: 1.5rem;">Events directly related to specialization in AWS, Azure, and Web Development.</p>
-                
-                <div class="experience-item highlight">
-                    <h4><i class="fab fa-microsoft"></i> Azure Community Night | Year-End Special</h4>
-                    <p class="experience-period">December 12, 2025</p>
-                    <ul>
-                        <li><strong>Focus:</strong> Microsoft Azure innovations and cloud networking</li>
-                        <li><strong>Explored:</strong> Latest Azure services and features</li>
-                        <li><strong>Networked:</strong> With Azure professionals and enthusiasts</li>
-                    </ul>
-                </div>
-                
-                <div class="experience-item">
-                    <h4><i class="fab fa-wordpress"></i> WordPress Manila Meetup | Future Proofing WordPress</h4>
-                    <p class="experience-period">November 29, 2025</p>
-                    <ul>
-                        <li><strong>Focus:</strong> Web Development at scale and CMS management</li>
-                        <li><strong>Learned:</strong> About modern WordPress development practices</li>
-                        <li><strong>Explored:</strong> Scalability and performance optimization techniques</li>
-                    </ul>
-                </div>
-                
-                <div class="experience-item highlight">
-                    <h4><i class="fab fa-aws"></i> Head in the Clouds, Feet on the Ground | AWS User Group PH</h4>
-                    <p class="experience-period">November 14, 2025</p>
-                    <ul>
-                        <li><strong>Focus:</strong> Cloud careers, AWS ecosystem, and mentorship from AWS Heroes</li>
-                        <li><strong>Explored:</strong> Career pathways in cloud engineering</li>
-                        <li><strong>Learned:</strong> Best practices from AWS certified professionals</li>
-                    </ul>
-                </div>
-                
-                <div class="experience-item">
-                    <h4><i class="fab fa-python"></i> PythonPH September Meetup | Data That Works</h4>
-                    <p class="experience-period">September 27, 2025</p>
-                    <ul>
-                        <li><strong>Focus:</strong> Data Science and Real-world Python applications</li>
-                        <li><strong>Gained:</strong> Insights into practical Python implementations in data-driven projects</li>
-                        <li><strong>Networked:</strong> With Python developers and data scientists in the community</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Ambassadorship Section -->
-    <section id="ambassadorship" class="section bg-alt" data-fx-mood="magenta">
-        <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">04</span>Representing</p>
-            <h2 class="section-title">Ambassadorship</h2>
-            <div class="bento-grid ambassador-grid">
-                <div class="bento-card large ambassador-expandable" id="ambassador-card">
-                    <div class="card-icon"><i class="fas fa-medal"></i></div>
-                    <h3>Ambassador Experience</h3>
-                    <p>Serving as an ambassador for various technology platforms and communities, I represent and promote innovative solutions while connecting students with industry opportunities.</p>
-                    <button type="button" class="expand-button" id="open-ambassador-modal" aria-haspopup="dialog">
-                        <span>See More</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-                <div class="bento-card accent">
-                    <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
-                    <h3>Impact</h3>
-                    <p>Through ambassadorship, I've helped numerous students discover their passion for technology and connected them with learning resources and career opportunities</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Ambassador Modal -->
-    <div class="modal" id="ambassador-modal" role="dialog" aria-modal="true" aria-labelledby="ambassador-modal-title" aria-hidden="true">
-        <div class="modal-overlay" id="modal-overlay"></div>
-        <div class="modal-content">
-            <button type="button" class="modal-close" id="close-modal" aria-label="Close">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-header">
-                <div class="modal-icon"><i class="fas fa-medal"></i></div>
-                <h2 id="ambassador-modal-title">Ambassador Experience</h2>
-            </div>
-            <div class="modal-body">
-                <div class="experience-item">
-                    <h4><i class="fas fa-shield-alt"></i> Whoscall x Gogolook Ambassador (Digital Defender)</h4>
-                    <p class="experience-period">2024 – Present</p>
-                    <ul>
-                        <li>Promotes digital safety and awareness through educational campaigns about scam prevention and responsible online behavior</li>
-                        <li>Engages in community discussions and initiatives that empower students to stay safe online</li>
-                        <li><strong>Awarded First Place in the Whoscall x Gogolook Ambassador Program 2024</strong> for exceptional advocacy and leadership</li>
-                    </ul>
-                </div>
-
-                <div class="experience-item">
-                    <h4><i class="fas fa-store"></i> SM Student Ambassador</h4>
-                    <p class="experience-period">2025 – Present</p>
-                    <ul>
-                        <li>Collaborates with Rico Hizon and the SM in Focus team to promote student engagement in the program</li>
-                        <li>Encourages students to explore and subscribe to SM in Focus by sharing insights and promoting campus awareness</li>
-                    </ul>
-                </div>
-
-                <div class="experience-item">
-                    <h4><i class="fas fa-school"></i> School Ambassador</h4>
-                    <p class="experience-period">Asia Pacific College</p>
-                    <ul>
-                        <li>Represents the college at various events and activities</li>
-                        <li>Facilitates communication between students and the administration</li>
-                        <li>Promotes campus culture and student engagement initiatives</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Leadership Modal -->
-    <div class="modal" id="leadership-modal" role="dialog" aria-modal="true" aria-labelledby="leadership-modal-title" aria-hidden="true">
-        <div class="modal-overlay" id="leadership-modal-overlay"></div>
-        <div class="modal-content">
-            <button type="button" class="modal-close" id="close-leadership-modal" aria-label="Close">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-header">
-                <div class="modal-icon"><i class="fas fa-users"></i></div>
-                <h2 id="leadership-modal-title">Community Leadership Experience</h2>
-            </div>
-            <div class="modal-body">
-                <div class="experience-item highlight">
-                    <h4><i class="fab fa-aws"></i> AWS Student Builder Group – Asia Pacific College</h4>
-                    <p class="experience-period">Makati, NCR · formerly AWS Cloud Club – Asia Pacific College</p>
-                    <p class="experience-role">Lead &amp; President (April 2026 – Present)</p>
-                    <ul>
-                        <li>Leads the group following its transition from AWS Cloud Club to AWS Student Builder Group – Asia Pacific College on April 30, 2026</li>
-                        <li><strong>Community of 70 members</strong> as of November 2026</li>
-                        <li>Chapter is part of the global AWS Student Builder Groups program, spanning 616+ campuses worldwide</li>
-                        <li>Writes event announcements and recaps for the group's page</li>
-                    </ul>
-                    <p class="experience-role">Founder Captain, AWS Cloud Club – Asia Pacific College (until April 2026)</p>
-                    <ul>
-                        <li>Founded the chapter as its Captain; the club became an officially recognized Asia Pacific College student organization on April 20, 2026</li>
-                    </ul>
-                    <p class="experience-role">Recognition – AWS Student User Group Philippines (Quarter 2, 2026)</p>
-                    <ul>
-                        <li><strong>1st Place</strong> – Technical Excellence</li>
-                        <li><strong>1st Place</strong> – Leadership Events Excellence</li>
-                        <li><strong>2nd Place</strong> – Diversity Excellence</li>
-                        <li><strong>3rd</strong> – Most Impactful Club</li>
-                    </ul>
-                    <p class="experience-role">Events &amp; Programs (2026)</p>
-                    <ul>
-                        <li><strong>May 21</strong> – AWS Launchpad, the chapter's first launch event, at the APC Auditorium. Spoke on a Deep Dive into Core Services (EC2, S3, and RDS)</li>
-                        <li><strong>June 26</strong> – YAKAP Health Caravan at Multi-Purpose Hall 1, in partnership with Clinicus BFRV, PhilHealth YAKAP, and Asia Pacific College. Free medical consultations, basic laboratory tests, medicines, and YAKAP registration for the APC community</li>
-                        <li><strong>July 10</strong> – Mini Org Fair at the APC Cafeteria</li>
-                        <li><strong>September 3</strong> – Org Fair booth at Multi-Purpose Hall 1 (Day 1), recruiting student builders of all skill levels</li>
-                        <li><strong>September 11</strong> – AWS Student Community Day Mega Manila 2026, hosted at Asia Pacific College. The group was an official venue partner; served as Officer – Tokens (volunteer) and partner organizer</li>
-                        <li><strong>October 17</strong> – Cloud Watch: Demo Day, an interactive serverless observability session where attendees generated live traffic for AWS CloudWatch metrics, logs, and alarms. Served as a student speaker</li>
-                        <li><strong>November 14 (upcoming)</strong> – Tech Barangay: AWS x WordPress x Notion, a one-day masterclass on the final day of SOCIT Fest 2026, with JPCS APC, WordPress Manila, and Notion. Cloud sandbox provided by Tutorials Dojo</li>
-                    </ul>
-                    <a href="https://www.facebook.com/awssbgapc" target="_blank" rel="noopener" class="card-link">
-                        <i class="fab fa-facebook"></i> Follow the group on Facebook
-                    </a>
-                </div>
-
-                <div class="experience-item">
-                    <h4><i class="fas fa-university"></i> Arellano University – ICT Club 2024</h4>
-                    <p class="experience-period">Pasay, NCR</p>
-                    <p class="experience-role">Treasurer</p>
-                    <ul>
-                        <li>Responsible for collecting and managing funds for the strand, ensuring accurate financial records</li>
-                        <li>Organized payments for jerseys and other items for the 2024 Intramurals</li>
-                    </ul>
-                </div>
-                
-                <div class="experience-item">
-                    <h4><i class="fas fa-award"></i> Arellano University – Research Project 2024</h4>
-                    <p class="experience-period">Pasay, NCR</p>
-                    <p class="experience-role">Research Leader</p>
-                    <ul>
-                        <li>Led a team to develop an educational application, motivating and guiding members to maximize their skills</li>
-                        <li>Managed project tasks, developed ideas, and delegated work among the team</li>
-                        <li><strong>Recognized as Best in Research Award</strong></li>
-                    </ul>
-                </div>
-                
-                <div class="experience-item highlight">
-                    <h4><i class="fab fa-microsoft"></i> APC – Microsoft Community</h4>
-                    <p class="experience-period">Makati, NCR</p>
-                    <p class="experience-role">Events and Program Associate (Nov 2024 – 2025)</p>
-                    <ul>
-                        <li>Organizes and hosts events, responsible for creating the Activity Proposal Form (APF)</li>
-                        <li>Usher at Microsoft 10th Year Anniversary</li>
-                        <li>Attended Daytona – Developers Club Tour 2024</li>
-                    </ul>
-                    <p class="experience-role">Operations: Events Head (July 2025 – Present)</p>
-                    <ul>
-                        <li>Leads event planning and execution, ensuring smooth coordination among committees</li>
-                        <li>Manages activity proposals, logistics, and technical requirements for community events</li>
-                        <li>Guides members in handling event flow, documentation, and partnerships</li>
-                    </ul>
-                </div>
-                
-                <div class="experience-item highlight">
-                    <h4><i class="fas fa-shield-alt"></i> APC – Junior Information Systems Security Association</h4>
-                    <p class="experience-period">Makati, NCR</p>
-                    <p class="experience-role">Operations Associate (Nov 2024 – 2025)</p>
-                    <ul>
-                        <li>Organized and managed ushering duties and technical support for events</li>
-                        <li>Served as an online moderator during the Capture the Flag Workshop</li>
-                        <li>Assisted with event operations during the APC Capture the Flag 2024 competition</li>
-                        <li>Responsible for coordinating with event sub-documentation personnel to ensure complete and accurate coverage of event activities</li>
-                    </ul>
-                    <p class="experience-role">Relations Assistant Director (July 2025 – Present)</p>
-                    <ul>
-                        <li>Manages partnerships and communication with external organizations</li>
-                        <li>Coordinates collaborations and secures participation for events and workshops</li>
-                        <li>Drafts and manages professional emails, as well as activity forms required for events</li>
-                        <li>Supports the director in building and maintaining professional networks</li>
-                    </ul>
-                </div>
-                
-                <div class="experience-item highlight">
-                    <h4><i class="fas fa-laptop-code"></i> APC – Junior Philippine Computer Society</h4>
-                    <p class="experience-period">Makati, NCR</p>
-                    <p class="experience-role">Member (Nov 2024 – 2025)</p>
-                    <ul>
-                        <li>Actively participates in both internal and external events partnerships</li>
-                        <li>Attended CS EXPO 2024 held at FEU</li>
-                        <li>Attended Git: Branching and Collaboration Workshop</li>
-                        <li>Attended the JPCS National Geek Speaks event, a virtual gathering of schools affiliated with JPCS via Zoom</li>
-                        <li>Responsible for event documentation, including capturing photos and recording key details during activities such as Cloud Day</li>
-                        <li>Provided logistics assistance by reserving event venues and coordinating with higher management to obtain signatures on the Activity Proposal Form (APF) and Requisition Form (RF)</li>
-                    </ul>
-                    <p class="experience-role">External Relations Associate (Corporate Relations) (July 2025 – Present)</p>
-                    <ul>
-                        <li>Handles external partnerships and coordinates with corporate contacts</li>
-                        <li>Facilitates sponsorships, collaborations, and communication with industry partners</li>
-                        <li>Supports internal team by aligning external relations with organizational goals</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Side Quests & Gigs Section -->
-    <section id="side-quests" class="section" data-fx-mood="aurora">
-        <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">05</span>2026 gigs</p>
-            <h2 class="section-title">Side Quests & Gigs</h2>
-            <div class="bento-grid side-quests-grid">
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-comments"></i></div>
-                    <h3>KKC Operations</h3>
-                    <p class="side-quest-role">Online Moderator Volunteer, Article Writer</p>
-                    <p class="side-quest-meta">2026</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-user-ninja"></i></div>
-                    <h3>Tutorials Dojo</h3>
-                    <p class="side-quest-role">Online Moderator, Events Volunteer, Article Writer</p>
-                    <p class="side-quest-meta">2026</p>
-                </div>
-                <div class="bento-card">
-                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/buildhers-code-with-color.webp | images/2026/buildhers-ambassadhers-call.webp" aria-label="View photos from AWS BuildHERs+">
-                        <img src="images/2026/buildhers-code-with-color.webp" alt="Group photo at AWS User Group BuildHERs+ Philippines' Code with Color event" class="side-quest-photo photo-full" width="1024" height="768" style="height: auto; aspect-ratio: auto 1024 / 768;" loading="lazy" decoding="async">
-                    </button>
-                    <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
-                    <h3>AWS BuildHERs+</h3>
-                    <p class="side-quest-role">AmbassadHERS+ – Marketing Department</p>
-                    <p class="side-quest-meta">2026</p>
-                </div>
-                <div class="bento-card">
-                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/openai-admu-2026.webp" aria-label="View photos from OpenAI @ ADMU">
-                        <img src="images/2026/openai-admu-2026.webp" alt="Group selfie in front of the OpenAI screen at OpenAI @ ADMU" class="side-quest-photo" loading="lazy" decoding="async">
-                    </button>
-                    <div class="card-icon"><i class="fas fa-brain"></i></div>
-                    <h3>OpenAI @ ADMU</h3>
-                    <p class="side-quest-role">Event Volunteer</p>
-                    <p class="side-quest-meta">2026</p>
-                </div>
-                <div class="bento-card">
-                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/mega-manila-2026-team.webp | images/2026/mega-manila-2026-attendees.webp" aria-label="View photos from AWS Student Community Day Mega Manila 2026">
-                        <img src="images/2026/mega-manila-2026-team.webp" alt="Organizers and volunteers of AWS Student Community Day Mega Manila 2026 on stage at Asia Pacific College" class="side-quest-photo photo-full" width="1814" height="755" style="height: auto; aspect-ratio: auto 1814 / 755;" loading="lazy" decoding="async">
-                    </button>
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">01</span>Right now</p>
+            <h2 class="section-title">Highlights</h2>
+            <div class="bento-grid highlights-grid">
+                <div class="bento-card large accent">
                     <div class="card-icon"><i class="fab fa-aws"></i></div>
-                    <h3>AWS Student Community Day Mega Manila 2026</h3>
-                    <p class="side-quest-role">Officer – Tokens (Volunteer) & Partner Organizer</p>
-                    <p class="side-quest-meta">2026</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-bug"></i></div>
-                    <h3>Lingua QA</h3>
-                    <p class="side-quest-role">QA Tester</p>
-                    <p class="side-quest-meta">2026 · 14 days</p>
-                </div>
-                <div class="bento-card">
-                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/appbuildersph-hackathon-2026.webp" aria-label="View photos from AppBuildersPH">
-                        <img src="images/2026/appbuildersph-hackathon-2026.webp" alt="Group photo of participants and organizers at the AppBuildersPH Hackathon 2026" class="side-quest-photo" loading="lazy" decoding="async">
-                    </button>
-                    <div class="card-icon"><i class="fas fa-camera"></i></div>
-                    <h3>AppBuildersPH</h3>
-                    <p class="side-quest-role">Event Volunteer / Usher & Photographer</p>
-                    <p class="side-quest-meta">2026</p>
-                    <a href="https://lnkd.in/p/gY-A6i_A" target="_blank" rel="noopener" class="card-link">
-                        <i class="fab fa-linkedin"></i> View LinkedIn post
+                    <p class="highlight-kicker">Lead &amp; President</p>
+                    <h3>AWS Student Builder Group – Asia Pacific College</h3>
+                    <p>I founded the chapter as AWS Cloud Club – APC. It's now a community of 70 members, and took 1st place in Technical Excellence and Leadership Events Excellence from AWS Student User Group Philippines (Q2 2026).</p>
+                    <a href="experience.html" class="card-link">
+                        <i class="fas fa-arrow-right"></i> See my experience
                     </a>
                 </div>
                 <div class="bento-card">
-                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/south-summit-2026.webp" aria-label="View photos from AWS Student Community Day South Summit 2026">
-                        <img src="images/2026/south-summit-2026.webp" alt="Group photo of attendees at AWS Student Community Day South Summit 2026 in Biñan" class="side-quest-photo" loading="lazy" decoding="async">
-                    </button>
-                    <div class="card-icon"><i class="fas fa-camera-retro"></i></div>
-                    <h3>AWS Student Community Day South Summit 2026</h3>
-                    <p class="side-quest-role">Core Team Photographer</p>
-                    <p class="side-quest-meta">2026</p>
-                    <a href="https://lnkd.in/p/gaYUmj2h" target="_blank" rel="noopener" class="card-link">
-                        <i class="fab fa-linkedin"></i> View LinkedIn post
+                    <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
+                    <p class="highlight-kicker">Writing</p>
+                    <h3>8 published articles</h3>
+                    <p>Event recaps, technical write-ups and AI news for Tutorials Dojo, Kaka Computer and AWS Builder Center.</p>
+                    <a href="articles.html" class="card-link">
+                        <i class="fas fa-arrow-right"></i> Read my articles
                     </a>
                 </div>
                 <div class="bento-card">
-                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/devday-exchange-manila.webp" aria-label="View photos from DevDay Exchange Community: Manila">
-                        <img src="images/2026/devday-exchange-manila.webp" alt="Group photo of attendees at DevDay Exchange Community: Manila" class="side-quest-photo" loading="lazy" decoding="async">
-                    </button>
-                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
-                    <h3>DevDay Exchange Community: Manila</h3>
-                    <p class="side-quest-role">Event Volunteer / Usher</p>
-                    <p class="side-quest-meta">2026</p>
-                    <a href="https://luma.com/ujq875t4?tk=YUvuD8" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-calendar-alt"></i> View event on Luma
+                    <div class="card-icon"><i class="fas fa-compass"></i></div>
+                    <p class="highlight-kicker">2026</p>
+                    <h3>9 side quests &amp; gigs</h3>
+                    <p>Moderator, article writer, volunteer, QA tester and photographer for tech communities beyond campus.</p>
+                    <a href="experience.html#side-quests" class="card-link">
+                        <i class="fas fa-arrow-right"></i> See the side quests
+                    </a>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-medal"></i></div>
+                    <p class="highlight-kicker">Ambassadorship</p>
+                    <h3>First Place, Whoscall x Gogolook Ambassador Program 2024</h3>
+                    <p>Representing tech platforms and communities, and connecting students with learning and career opportunities.</p>
+                    <a href="experience.html#ambassadorship" class="card-link">
+                        <i class="fas fa-arrow-right"></i> See ambassadorship
+                    </a>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-images"></i></div>
+                    <p class="highlight-kicker">Gallery</p>
+                    <h3>Campus and beyond</h3>
+                    <p>Photos from my first year of campus orgs, and from 2026 community days, hackathons and tech events.</p>
+                    <a href="gallery.html" class="card-link">
+                        <i class="fas fa-arrow-right"></i> Open the gallery
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Articles Section -->
-    <section id="articles" class="section bg-alt" data-fx-mood="aurora">
+    <!-- Latest articles: copies of the two newest cards on articles.html (update both when adding one) -->
+    <section id="latest" class="section bg-alt" data-fx-mood="aurora">
         <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">06</span>Writing</p>
-            <h2 class="section-title">Articles</h2>
-            <!-- Category filters: shown by script.js; counts are filled in from the cards -->
-            <div class="article-filters" role="group" aria-label="Filter articles by category" hidden>
-                <button type="button" class="article-filter active" data-filter="all" data-label="All" aria-pressed="true">All <span class="filter-count"></span></button>
-                <button type="button" class="article-filter" data-filter="community" data-label="Community" aria-pressed="false">Community <span class="filter-count"></span></button>
-                <button type="button" class="article-filter" data-filter="technical" data-label="Technical" aria-pressed="false">Technical <span class="filter-count"></span></button>
-                <button type="button" class="article-filter" data-filter="ai-news" data-label="AI News" aria-pressed="false">AI News <span class="filter-count"></span></button>
-            </div>
-            <p class="sr-only" id="articles-status" aria-live="polite"></p>
-            <div class="bento-grid articles-grid" id="articles-grid">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">02</span>Fresh off the press</p>
+            <h2 class="section-title">Latest articles</h2>
+            <div class="bento-grid articles-grid">
                 <div class="bento-card" data-category="community">
                     <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
                     <h3>Build Beyond in Davao: Inside AWS Student Community Day Mindanao 2026</h3>
@@ -746,277 +337,9 @@
                         <i class="fas fa-book-open"></i> Read article
                     </a>
                 </div>
-                <div class="bento-card" data-category="technical">
-                    <div class="card-icon"><i class="fas fa-database"></i></div>
-                    <h3>What Our Student Event Taught Me About DynamoDB Reads</h3>
-                    <p class="side-quest-meta">Written for AWS Builder Center</p>
-                    <p>How our student club's event tracker ran up heavy DynamoDB reads during an event, and how adding indexes and switching to Queries brought them back down.</p>
-                    <a href="https://builder.aws.com/content/3MWyOAH0iw9zek1JuShzDHnC3Hu/what-our-student-event-taught-me-about-dynamodb-reads" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-book-open"></i> Read article
-                    </a>
-                </div>
-                <div class="bento-card" data-category="technical">
-                    <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
-                    <h3>Building Our Student Org's Event Tracker on AWS: What One Busy Day Taught Me</h3>
-                    <p class="side-quest-meta">Written for Tutorials Dojo</p>
-                    <p>How our student org's event check-in app on AWS handled a busy event day, a hosting outage, and the database fixes and migration that came after.</p>
-                    <a href="https://tutorialsdojo.ai/blogs/building-student-org-event-tracker-aws" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-book-open"></i> Read article
-                    </a>
-                </div>
-                <div class="bento-card" data-category="ai-news">
-                    <div class="card-icon"><i class="fas fa-satellite-dish"></i></div>
-                    <h3>AI Release Radar: Claude Fable 5.2</h3>
-                    <p class="side-quest-meta">Written for Tutorials Dojo</p>
-                    <p>A look at Anthropic's Claude Fable 5.2: its two versions, safety filters, pricing, benchmark results, and limitations.</p>
-                    <a href="https://tutorialsdojo.ai/blogs/ai-release-radar-claude-fable-5-2" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-book-open"></i> Read article
-                    </a>
-                </div>
-                <div class="bento-card" data-category="ai-news">
-                    <div class="card-icon"><i class="fas fa-satellite-dish"></i></div>
-                    <h3>AI Release Radar: GPT-6.2 Astra</h3>
-                    <p class="side-quest-meta">Written for Tutorials Dojo</p>
-                    <p>A look at OpenAI's GPT-6.2 Astra: pricing and cost-per-task claims, benchmark results, safety ratings, and limitations.</p>
-                    <a href="https://tutorialsdojo.ai/blogs/ai-release-radar-gpt-6-2-astra" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-book-open"></i> Read article
-                    </a>
-                </div>
-                <div class="bento-card" data-category="community">
-                    <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
-                    <h3>AppBuildersPH Hackathon 2026: 24 Hours to Build, Ship, and Demo</h3>
-                    <p class="side-quest-meta">Written for Kaka Computer</p>
-                    <p>A recap of a 24-hour AI hackathon in Makati, featuring on-device projects built to solve everyday problems, plus the winners and builders behind them.</p>
-                    <a href="https://kakacomputer.com/appbuildersph-hackathon-2026-24-hours-to-build-ship-and-demo/" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-book-open"></i> Read article
-                    </a>
-                </div>
-                <div class="bento-card" data-category="community">
-                    <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
-                    <h3>Cloud x AI at South Summit 2026: A Day of Building, Growing, and Leading</h3>
-                    <p class="side-quest-meta">Written for Kaka Computer</p>
-                    <p>A recap of AWS Student Community Day South Summit 2026 in Laguna: the keynote, the talks, and a panel on tech careers and ethical engineering.</p>
-                    <a href="https://kakacomputer.com/cloud-x-ai-at-south-summit-2026-a-day-of-building-growing-and-leading/" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-book-open"></i> Read article
-                    </a>
-                </div>
             </div>
             <div class="articles-more">
-                <button type="button" class="btn btn-secondary articles-toggle" id="articles-toggle" aria-controls="articles-grid" aria-expanded="false" hidden>
-                    <span class="articles-toggle-label">See more articles</span>
-                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certificates Section -->
-    <section id="certificates" class="section" data-fx-mood="aurora">
-        <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">07</span>Credentials</p>
-            <h2 class="section-title">Certificates & Achievements</h2>
-            <div class="bento-grid certificates-grid">
-                <div class="bento-card large-horizontal">
-                    <div class="card-icon"><i class="fas fa-certificate"></i></div>
-                    <h3>TESDA NC2 Certification</h3>
-                    <p>Technical Education and Skills Development Authority - National Certificate Level II</p>
-                    <p class="cert-description">This certification validates my technical competency and skills in the ICT field, demonstrating proficiency in essential technical areas.</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-trophy"></i></div>
-                    <h3>Continuous Learning</h3>
-                    <p>Actively pursuing additional certifications in cloud computing and web development</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Hobbies Section -->
-    <section id="hobbies" class="section bg-alt" data-fx-mood="ember">
-        <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">08</span>Interests</p>
-            <h2 class="section-title">Hobbies & Interests</h2>
-            <div class="bento-grid hobbies-grid">
-                <div class="bento-card large">
-                    <div class="card-icon"><i class="fas fa-laptop"></i></div>
-                    <h3>Tech Hobbies</h3>
-                    <div class="hobbies-list">
-                        <div class="hobby-item">
-                            <i class="fas fa-calendar-check"></i>
-                            <span>Attending Tech Events & Conferences</span>
-                        </div>
-                        <div class="hobby-item">
-                            <i class="fas fa-book-reader"></i>
-                            <span>Learning New Skills & Technologies</span>
-                        </div>
-                        <div class="hobby-item">
-                            <i class="fas fa-search"></i>
-                            <span>Exploring Tech Fields & Innovations</span>
-                        </div>
-                        <div class="hobby-item">
-                            <i class="fas fa-code"></i>
-                            <span>Building Websites & Applications</span>
-                        </div>
-                        <div class="hobby-item">
-                            <i class="fas fa-robot"></i>
-                            <span>Prompt Engineering & AI Exploration</span>
-                        </div>
-                        <div class="hobby-item">
-                            <i class="fas fa-flask"></i>
-                            <span>Experimenting with New Technologies</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="bento-card accent">
-                    <div class="card-icon"><i class="fas fa-heart"></i></div>
-                    <h3>Beyond Tech</h3>
-                    <div class="hobbies-list">
-                        <div class="hobby-item">
-                            <i class="fas fa-book"></i>
-                            <span>Reading</span>
-                        </div>
-                        <div class="hobby-item">
-                            <i class="fas fa-music"></i>
-                            <span>Music</span>
-                        </div>
-                        <div class="hobby-item">
-                            <i class="fas fa-camera"></i>
-                            <span>Photography</span>
-                        </div>
-                        <div class="hobby-item">
-                            <i class="fas fa-hiking"></i>
-                            <span>Exploring Nature</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section id="gallery" class="section" data-fx-mood="ember">
-        <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">09</span>Snapshots</p>
-            <h2 class="section-title">Gallery</h2>
-            <div class="gallery-tabs" role="tablist" aria-label="Gallery by year">
-                <button type="button" class="gallery-tab active" role="tab" id="tab-year-1" aria-selected="true" aria-controls="gallery-year-1">Year 1 · Campus</button>
-                <button type="button" class="gallery-tab" role="tab" id="tab-2026" aria-selected="false" aria-controls="gallery-2026" tabindex="-1">2026 · Beyond Campus</button>
-            </div>
-
-            <!-- Year 1: campus orgs (photos in images/year-1/) -->
-            <div class="gallery-panel" id="gallery-year-1" role="tabpanel" aria-labelledby="tab-year-1">
-            <p class="gallery-note gallery-intro">My first year at Asia Pacific College: events, workshops, and competitions with my campus orgs (APC Microsoft Community, JISSA, and JPCS) and ambassador programs.</p>
-            <div class="bento-grid gallery-grid">
-                <div class="bento-card gallery-card tall">
-                    <img src="images/year-1/speak with rico hizon.webp" alt="Speaking with Rico Hizon" class="gallery-image" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">
-                        <p>Speaking with Rico Hizon</p>
-                    </div>
-                </div>
-                <div class="bento-card gallery-card">
-                    <img src="images/year-1/heads in cloud.webp" alt="Cloud Day" class="gallery-image" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">
-                        <p>Cloud Day</p>
-                    </div>
-                </div>
-                <div class="bento-card gallery-card">
-                    <img src="images/year-1/jissa ctf.webp" alt="JISSA CTF Competition" class="gallery-image" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">
-                        <p>JISSA CTF</p>
-                    </div>
-                </div>
-                <div class="bento-card gallery-card wide">
-                    <img src="images/year-1/ctrl alt run.webp" alt="Ctrl Alt Run Event" class="gallery-image" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">
-                        <p>Ctrl Alt Run</p>
-                    </div>
-                </div>
-                <div class="bento-card gallery-card">
-                    <img src="images/year-1/jissa is in dlsu.webp" alt="JISSA at DLSU" class="gallery-image" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">
-                        <p>JISSA at DLSU</p>
-                    </div>
-                </div>
-                <div class="bento-card gallery-card tall">
-                    <img src="images/year-1/jpcs in lpu.webp" alt="JPCS at LPU" class="gallery-image" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">
-                        <p>JPCS at LPU</p>
-                    </div>
-                </div>
-                <div class="bento-card gallery-card">
-                    <img src="images/year-1/msc office.webp" alt="Microsoft Office Visit" class="gallery-image" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">
-                        <p>Microsoft Office</p>
-                    </div>
-                </div>
-                <div class="bento-card gallery-card">
-                    <img src="images/year-1/msc workshop.webp" alt="Microsoft Workshop" class="gallery-image" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">
-                        <p>Microsoft Workshop</p>
-                    </div>
-                </div>
-                <div class="bento-card gallery-card">
-                    <img src="images/year-1/pic with socit 23'24'.webp" alt="SOCIT 2023-2024" class="gallery-image" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">
-                        <p>SOCIT 23-24</p>
-                    </div>
-                </div>
-            </div>
-            </div>
-
-            <!-- 2026: beyond campus (photos in images/2026/) -->
-            <div class="gallery-panel" id="gallery-2026" role="tabpanel" aria-labelledby="tab-2026" hidden>
-                <p class="gallery-note gallery-intro">My 2026 beyond campus: community days, hackathons, and tech events where I volunteered, organized, and took photos.</p>
-                <div class="bento-grid gallery-grid">
-                    <div class="bento-card gallery-card wide">
-                        <img src="images/2026/mega-manila-2026-team.webp" alt="Organizers and volunteers of AWS Student Community Day Mega Manila 2026 on stage at Asia Pacific College" class="gallery-image photo-full" loading="lazy" decoding="async">
-                        <div class="gallery-overlay">
-                            <p>Mega Manila: Organizers &amp; Volunteers</p>
-                        </div>
-                    </div>
-                    <div class="bento-card gallery-card wide">
-                        <img src="images/2026/mega-manila-2026-attendees.webp" alt="Attendees making heart signs at the close of AWS Student Community Day Mega Manila 2026" class="gallery-image" loading="lazy" decoding="async">
-                        <div class="gallery-overlay">
-                            <p>Mega Manila: Attendees</p>
-                        </div>
-                    </div>
-                    <div class="bento-card gallery-card wide">
-                        <img src="images/2026/south-summit-2026.webp" alt="Group photo of attendees at AWS Student Community Day South Summit 2026 in Biñan" class="gallery-image" loading="lazy" decoding="async">
-                        <div class="gallery-overlay">
-                            <p>AWS Student Community Day South Summit</p>
-                        </div>
-                    </div>
-                    <div class="bento-card gallery-card">
-                        <img src="images/2026/devday-exchange-manila.webp" alt="Group photo of attendees at DevDay Exchange Community: Manila" class="gallery-image" loading="lazy" decoding="async">
-                        <div class="gallery-overlay">
-                            <p>DevDay Exchange: Manila</p>
-                        </div>
-                    </div>
-                    <div class="bento-card gallery-card wide">
-                        <img src="images/2026/appbuildersph-hackathon-2026.webp" alt="Group photo of participants and organizers at the AppBuildersPH Hackathon 2026" class="gallery-image" loading="lazy" decoding="async">
-                        <div class="gallery-overlay">
-                            <p>AppBuildersPH Hackathon</p>
-                        </div>
-                    </div>
-                    <div class="bento-card gallery-card">
-                        <img src="images/2026/openai-admu-2026.webp" alt="Group selfie in front of the OpenAI screen at OpenAI @ ADMU" class="gallery-image" loading="lazy" decoding="async">
-                        <div class="gallery-overlay">
-                            <p>OpenAI @ ADMU</p>
-                        </div>
-                    </div>
-                    <div class="bento-card gallery-card">
-                        <img src="images/2026/buildhers-code-with-color.webp" alt="Group photo at AWS User Group BuildHERs+ Philippines' Code with Color event" class="gallery-image photo-full" loading="lazy" decoding="async">
-                        <div class="gallery-overlay">
-                            <p>AWS BuildHERs+: Code with Color</p>
-                        </div>
-                    </div>
-                    <div class="bento-card gallery-card">
-                        <img src="images/2026/buildhers-ambassadhers-call.webp" alt="Video call with AWS BuildHERs+ AmbassadHERS+ members" class="gallery-image photo-full" loading="lazy" decoding="async">
-                        <div class="gallery-overlay">
-                            <p>AWS BuildHERs+: AmbassadHERS+ Call</p>
-                        </div>
-                    </div>
-                </div>
+                <a href="articles.html" class="btn btn-secondary">View all articles <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
         </div>
     </section>
@@ -1024,7 +347,7 @@
     <!-- Contact Section -->
     <section id="contact" class="section bg-alt" data-fx-mood="ember">
         <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">10</span>Say hello</p>
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">03</span>Say hello</p>
             <h2 class="section-title">Let's work together</h2>
             <div class="bento-grid contact-grid">
                 <div class="bento-card large">
@@ -1093,24 +416,6 @@
                 title="AI Chat Assistant"
             ></iframe>
         </div>
-    </div>
-
-    <!-- Photo Viewer (Side Quests) -->
-    <div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
-        <div class="photo-viewer-overlay" id="photo-viewer-overlay"></div>
-        <button type="button" class="photo-viewer-close" id="photo-viewer-close" aria-label="Close photo viewer">
-            <i class="fas fa-times"></i>
-        </button>
-        <button type="button" class="photo-viewer-nav prev" id="photo-viewer-prev" aria-label="Previous photo">
-            <i class="fas fa-chevron-left"></i>
-        </button>
-        <figure class="photo-viewer-stage">
-            <img id="photo-viewer-img" alt="">
-            <figcaption id="photo-viewer-caption" aria-live="polite" aria-atomic="true"></figcaption>
-        </figure>
-        <button type="button" class="photo-viewer-nav next" id="photo-viewer-next" aria-label="Next photo">
-            <i class="fas fa-chevron-right"></i>
-        </button>
     </div>
 
     <script src="script.js" defer></script>

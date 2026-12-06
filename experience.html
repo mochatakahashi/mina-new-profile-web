@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" data-page="experience">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Experience | Rodmina Jhoy Ibe</title>
+    <meta name="description" content="Leadership, ambassadorship, and 2026 side quests and gigs of Rodmina Jhoy Ibe.">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0b0820">
+    <link rel="icon" type="image/jpeg" href="images/my-photo.jpg">
+
+    <!-- Import map MUST come before the boot script (boot may add a modulepreload) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+    </script>
+
+    <!-- FX boot (sync, inline): flags, tier and theme before first paint; shared scroll/pointer state -->
+    <script>
+(function () {
+  var d = document, de = d.documentElement, w = window, nav = navigator, cl = de.classList;
+  var q; try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return null; }, has: function () { return false; } }; }
+  var mq = function (s) { return !!(w.matchMedia && w.matchMedia(s).matches); };
+  var sget = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  var sset = function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} };
+
+  /* Flags: ?fx=a,b (off|lite|full|no3d|nocursor|nomascot|noreveal|novt|touch|debug); aliases ?vt=0 ?webgl=0 ?fxdebug */
+  var flags = {};
+  (q.get('fx') || '').split(',').forEach(function (s) { s = s.trim(); if (s) flags[s] = true; });
+  if (q.get('vt') === '0') flags.novt = true;
+  if (q.get('webgl') === '0') flags.no3d = true;
+  if (q.has('fxdebug')) flags.debug = true;
+
+  /* Theme: ?theme preview (not saved) > saved choice > dark for first-time visitors */
+  var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var qt = q.get('theme');
+  var theme = (qt === 'light' || qt === 'dark') ? qt : (saved === 'light' || saved === 'dark') ? saved : 'dark';
+  de.setAttribute('data-theme', theme);
+  var meta = d.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', theme === 'light' ? '#fbf7ff' : '#0b0820');
+
+  var motionParam = q.get('motion');                                   /* 'reduce' | 'full' | null */
+  var enabled = !flags.off;
+  var reduced = motionParam === 'reduce' || (motionParam !== 'full' && mq('(prefers-reduced-motion: reduce)'));
+  var fine = !flags.touch && mq('(hover: hover) and (pointer: fine)');
+  var conn = nav.connection || {}, cores = nav.hardwareConcurrency || 8, mem = nav.deviceMemory || 8;
+  var tier = !enabled ? 'off'
+    : flags.full ? 'high'
+    : (flags.lite || conn.saveData || cores <= 2 || mem <= 2 || (!fine && w.innerWidth < 768)) ? 'low'
+    : (!fine || cores <= 4 || mem <= 4 || w.innerWidth < 1024) ? 'mid'
+    : 'high';
+  var gl = null;
+
+  var FX = w.FX = {
+    v: 2, flags: flags, enabled: enabled, reducedMotion: reduced, motion: enabled && !reduced,
+    finePointer: fine, isTouch: !fine, tier: tier, lowPower: tier === 'low' || tier === 'off',
+    dprCap: { high: 1.75, mid: 1.5, low: 1.25, off: 1 }[tier], debug: !!flags.debug,
+    params: { fx: q.get('fx'), motion: motionParam, theme: qt },
+    bp: { xs: 360, sm: 480, md: 640, tablet: 768, lg: 1024, nav: 768, xl: 1200, xxl: 1440 },
+    state: { section: 'home', theme: theme, overlay: null, overlayId: null, chatOpen: false, introDone: false },
+    pointer: { x: w.innerWidth / 2, y: w.innerHeight / 2, nx: 0, ny: 0, type: 'mouse', moved: false, t: 0, tapX: -1, tapY: -1 },
+    scroll: { y: w.scrollY || 0, p: 0, vy: 0, dir: 1, scrolling: false, max: 1 },
+    ready: {},
+    hasWebGL: function () {
+      if (gl === null) {
+        try { var c = d.createElement('canvas'); var ctx = c.getContext('webgl2') || c.getContext('webgl'); gl = !!ctx;
+              var ext = ctx && ctx.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); }
+        catch (e) { gl = false; }
+      }
+      return gl;
+    },
+    allow3D: function () { return enabled && !flags.no3d && !conn.saveData && !(nav.deviceMemory && nav.deviceMemory <= 2) && FX.hasWebGL(); },
+    on: function (name, fn) {                                          /* fn(detail, event); returns an unsubscribe fn */
+      var h = function (e) { fn(e.detail || {}, e); };
+      d.addEventListener('fx:' + name, h);
+      return function () { d.removeEventListener('fx:' + name, h); };
+    },
+    emit: function (name, detail) {                                    /* name WITHOUT the 'fx:' prefix */
+      detail = detail || {}; var s = FX.state;
+      if (name === 'section') s.section = detail.id;
+      else if (name === 'theme') s.theme = detail.theme;
+      else if (name === 'chat') s.chatOpen = !!detail.open;
+      else if (name === 'intro' && detail.phase === 'done') s.introDone = true;
+      else if (name === 'overlay') {
+        if (detail.open) { s.overlay = detail.kind; s.overlayId = detail.id || null; }
+        else if (s.overlay === detail.kind) { s.overlay = null; s.overlayId = null; }
+        cl.toggle('fx-overlay-open', !!s.overlay);
+      }
+      if (FX.debug) console.log('[fx]', name, detail);
+      d.dispatchEvent(new CustomEvent('fx:' + name, { detail: detail }));
+    },
+    _scrollSubs: [], _pointerSubs: [],
+    onScroll: function (fn) { FX._scrollSubs.push(fn); try { fn(FX.scroll); } catch (e) {} },
+    onPointer: function (fn) { FX._pointerSubs.push(fn); },
+    markReady: function (m, extra) { FX.ready[m] = true; var dt = { module: m }; if (extra) for (var k in extra) dt[k] = extra[k]; FX.emit('ready', dt); },
+    openChat: function (source) { FX._chatOpener = source || null; var b = d.getElementById('ai-chat-toggle'); if (b && !FX.state.chatOpen) b.click(); },  /* replaced by script.js */
+    closeChat: function () { var b = d.getElementById('ai-chat-close'); if (b && FX.state.chatOpen) b.click(); },                                         /* replaced by script.js */
+    log: function () { if (FX.debug) console.log.apply(console, ['[fx]'].concat([].slice.call(arguments))); }
+  };
+
+  cl.add('fx-js', 'fx-tier-' + tier, fine ? 'fx-fine' : 'fx-touch');
+  if (!enabled) cl.add('fx-off');
+  if (reduced) cl.add('fx-reduced'); else if (enabled) cl.add('fx-motion');
+  if (enabled && !reduced && !flags.noreveal) cl.add('fx-reveal');
+  if (enabled && !reduced && !location.hash && de.getAttribute('data-page') === 'home' && !sget('fx-intro-seen')) { cl.add('fx-intro'); sset('fx-intro-seen', '1'); }   /* the intro plays on Home only */
+  if (FX.debug) cl.add('fx-debug');
+
+  /* Warm three.js only when 3D may be used (no WebGL probe here, to keep boot cheap) */
+  if (enabled && !flags.no3d && !conn.saveData && !(nav.deviceMemory && nav.deviceMemory <= 2)) {
+    var l = d.createElement('link'); l.rel = 'modulepreload'; l.crossOrigin = 'anonymous';
+    l.href = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'; d.head.appendChild(l);
+  }
+
+  /* Shared pointer state: the ONLY window pointermove listener on the site */
+  w.addEventListener('pointermove', function (e) {
+    var P = FX.pointer; P.x = e.clientX; P.y = e.clientY; P.type = e.pointerType || 'mouse'; P.moved = true; P.t = e.timeStamp;
+    P.nx = (e.clientX / w.innerWidth) * 2 - 1; P.ny = (e.clientY / w.innerHeight) * 2 - 1;
+    for (var i = 0; i < FX._pointerSubs.length; i++) { try { FX._pointerSubs[i](P, e); } catch (err) { if (FX.debug) console.error(err); } }
+  }, { passive: true });
+  w.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') { FX.pointer.tapX = e.clientX; FX.pointer.tapY = e.clientY; FX.pointer.t = e.timeStamp; }
+  }, { passive: true, capture: true });
+
+  /* Shared scroll state: the ONLY window scroll listener on the site (rAF-throttled) */
+  var S = FX.scroll, lastY = S.y, ticking = false, idleT = 0;
+  function measure() { S.max = Math.max(1, de.scrollHeight - w.innerHeight); }
+  function frame() {
+    ticking = false; var y = w.scrollY || 0;
+    S.vy = y - lastY; if (S.vy) S.dir = S.vy > 0 ? 1 : -1; lastY = y;
+    S.y = y; S.p = Math.min(1, Math.max(0, y / S.max)); S.scrolling = true;
+    for (var i = 0; i < FX._scrollSubs.length; i++) { try { FX._scrollSubs[i](S); } catch (err) { if (FX.debug) console.error(err); } }
+    clearTimeout(idleT); idleT = setTimeout(function () { S.vy = 0; S.scrolling = false; }, 120);
+  }
+  w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+
+  /* Layout notifications (debounced 150ms) */
+  var lT = 0, lReason = 'resize';
+  function layout(reason) { lReason = reason; clearTimeout(lT); lT = setTimeout(function () { measure(); FX.emit('layout', { reason: lReason }); }, 150); }
+  w.addEventListener('resize', function () { layout('resize'); });
+  d.addEventListener('fx:layout', measure);
+  d.addEventListener('visibilitychange', function () { FX.emit('visibility', { visible: !d.hidden }); });
+  d.addEventListener('DOMContentLoaded', function () {
+    measure();
+    if (w.ResizeObserver) new ResizeObserver(function () { layout('body'); }).observe(d.body);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { layout('fonts'); });
+    setTimeout(function () { if (!FX.ready.scroll) { cl.remove('fx-reveal'); FX.log('reveal safety net fired'); } }, 3000);
+  });
+  w.addEventListener('load', function () { layout('load'); });
+
+  /* Live OS reduced-motion changes (only when not forced by ?motion=) */
+  if (!motionParam && w.matchMedia) {
+    var m = w.matchMedia('(prefers-reduced-motion: reduce)');
+    var h = function (e) {
+      FX.reducedMotion = e.matches; FX.motion = enabled && !e.matches;
+      cl.toggle('fx-reduced', e.matches); cl.toggle('fx-motion', FX.motion);
+      if (e.matches) cl.remove('fx-reveal', 'fx-intro');
+      FX.emit('motion', { reducedMotion: e.matches });
+    };
+    if (m.addEventListener) m.addEventListener('change', h); else if (m.addListener) m.addListener(h);
+  }
+})();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/scroll-fx.css">
+    <link rel="stylesheet" href="css/mascot.css">
+    <link rel="stylesheet" href="css/cursor.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Global sky: base, mood layers, stars, ambient clouds, grain (decorative) -->
+    <div id="fx-bg" data-mood="violet" aria-hidden="true">
+        <div class="fx-bg-mood" data-mood="violet"></div>
+        <div class="fx-bg-mood" data-mood="magenta"></div>
+        <div class="fx-bg-mood" data-mood="aurora"></div>
+        <div class="fx-bg-mood" data-mood="ember"></div>
+        <div class="fx-bg-stars"></div>
+        <div class="fx-bg-clouds"><span></span><span></span><span></span></div>
+        <div class="fx-bg-grain"></div>
+    </div>
+
+
+    <!-- Fixed Navigation (one link per page; Contact is on every page) -->
+    <!-- Dims the page behind the phone menu; tapping it closes the menu (script.js) -->
+    <div class="nav-scrim" hidden></div>
+    <nav class="navbar" aria-label="Main">
+        <div class="nav-container">
+            <a class="logo" href="./" aria-label="Rodmina Jhoy Ibe, home">RJI</a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="./" class="nav-link"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
+                <li><a href="experience.html" class="nav-link active" aria-current="page"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Experience</span></a></li>
+                <li><a href="articles.html" class="nav-link"><i class="fas fa-pen-nib" aria-hidden="true"></i><span>Articles</span></a></li>
+                <li><a href="gallery.html" class="nav-link"><i class="fas fa-images" aria-hidden="true"></i><span>Gallery</span></a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
+            </ul>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="fx-progress" aria-hidden="true"></div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+
+    <!-- Page header -->
+    <header class="page-hero">
+        <div class="container">
+            <p class="section-eyebrow page-hero-eyebrow">Experience</p>
+            <h1 class="page-hero-title">Leadership &amp; community</h1>
+            <p class="page-lead">Leading AWS Student Builder Group – APC, representing tech communities, and volunteering at events beyond campus.</p>
+            <nav class="page-jumps" aria-label="On this page">
+                <a href="#leadership" class="page-jump"><i class="fas fa-users" aria-hidden="true"></i>Leadership</a>
+                <a href="#ambassadorship" class="page-jump"><i class="fas fa-medal" aria-hidden="true"></i>Ambassadorship</a>
+                <a href="#side-quests" class="page-jump"><i class="fas fa-compass" aria-hidden="true"></i>Side quests</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Leadership & Activities Section -->
+    <section id="leadership" class="section" data-fx-mood="magenta">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">01</span>Community</p>
+            <h2 class="section-title">Leadership & Activities</h2>
+            <div class="bento-grid leadership-grid">
+                <div class="bento-card accent leadership-expandable" id="leadership-card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <h3>Community Leadership</h3>
+                    <p>Active in organizing tech events and workshops, mentoring fellow students, and fostering collaborative learning environments</p>
+                    <button type="button" class="expand-button" id="open-leadership-modal" aria-haspopup="dialog">
+                        <span>See More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="bento-card large leadership-expandable">
+                    <div class="card-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Industry Engagement</h3>
+                    <p>Expanding technical skills and exploring emerging technologies through active participation in hackathons, workshops, and community meetups.</p>
+                    <button type="button" class="expand-button" id="open-industry-modal" aria-haspopup="dialog">
+                        <span>See More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Engagement Modal -->
+    <div class="modal" id="industry-modal" role="dialog" aria-modal="true" aria-labelledby="industry-modal-title" aria-hidden="true">
+        <div class="modal-overlay" id="industry-modal-overlay"></div>
+        <div class="modal-content">
+            <button type="button" class="modal-close" id="close-industry-modal" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-rocket"></i></div>
+                <h2 id="industry-modal-title">Industry Engagement Experience</h2>
+            </div>
+            <div class="modal-body">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-trophy"></i> Major Milestones (Hackathons & Competitions)</h3>
+                
+                <div class="experience-item highlight">
+                    <h4><i class="fas fa-code"></i> Cursor Meetup Philippines (EP02) | My First Hackathon</h4>
+                    <p class="experience-period">October 11, 2025</p>
+                    <p class="experience-role">Role: Participant / Builder</p>
+                    <p style="margin-top: 0.5rem;"><strong>Tech Stack:</strong> AI-augmented development (Cursor)</p>
+                    <p style="margin-top: 0.75rem; margin-bottom: 0.5rem;"><strong>Highlights:</strong></p>
+                    <ul>
+                        <li>Participated in the "Builders Showcase" and hackathon segments</li>
+                        <li>Explored AI-native development tools and models</li>
+                        <li>Built alongside the Cursor team and local developer community</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item highlight">
+                    <h4><i class="fab fa-facebook"></i> Build Club Manila x Meta: Inside the Llama Lab | Team Hackathon</h4>
+                    <p class="experience-period">November 8, 2025</p>
+                    <p class="experience-role">Role: Team Participant</p>
+                    <p style="margin-top: 0.5rem;"><strong>Scope:</strong> Fast-paced 2-hour hackathon</p>
+                    <p style="margin-top: 0.5rem;"><strong>Tech Stack:</strong> Meta Llama 3, Python, LLM APIs</p>
+                    <p style="margin-top: 0.75rem; margin-bottom: 0.5rem;"><strong>Highlights:</strong></p>
+                    <ul>
+                        <li>Hands-on workshop with Machine Learning Engineers from Thinking Machines</li>
+                        <li>Deployed AI at scale concepts</li>
+                        <li>Worked in a team environment under time pressure to ship a prototype</li>
+                    </ul>
+                </div>
+
+                <h3 style="color: var(--primary); margin: 2rem 0 1rem;"><i class="fas fa-cloud"></i> Cloud & Technical Skills (Upskilling)</h3>
+                <p style="margin-bottom: 1.5rem;">Events directly related to specialization in AWS, Azure, and Web Development.</p>
+                
+                <div class="experience-item highlight">
+                    <h4><i class="fab fa-microsoft"></i> Azure Community Night | Year-End Special</h4>
+                    <p class="experience-period">December 12, 2025</p>
+                    <ul>
+                        <li><strong>Focus:</strong> Microsoft Azure innovations and cloud networking</li>
+                        <li><strong>Explored:</strong> Latest Azure services and features</li>
+                        <li><strong>Networked:</strong> With Azure professionals and enthusiasts</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item">
+                    <h4><i class="fab fa-wordpress"></i> WordPress Manila Meetup | Future Proofing WordPress</h4>
+                    <p class="experience-period">November 29, 2025</p>
+                    <ul>
+                        <li><strong>Focus:</strong> Web Development at scale and CMS management</li>
+                        <li><strong>Learned:</strong> About modern WordPress development practices</li>
+                        <li><strong>Explored:</strong> Scalability and performance optimization techniques</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item highlight">
+                    <h4><i class="fab fa-aws"></i> Head in the Clouds, Feet on the Ground | AWS User Group PH</h4>
+                    <p class="experience-period">November 14, 2025</p>
+                    <ul>
+                        <li><strong>Focus:</strong> Cloud careers, AWS ecosystem, and mentorship from AWS Heroes</li>
+                        <li><strong>Explored:</strong> Career pathways in cloud engineering</li>
+                        <li><strong>Learned:</strong> Best practices from AWS certified professionals</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item">
+                    <h4><i class="fab fa-python"></i> PythonPH September Meetup | Data That Works</h4>
+                    <p class="experience-period">September 27, 2025</p>
+                    <ul>
+                        <li><strong>Focus:</strong> Data Science and Real-world Python applications</li>
+                        <li><strong>Gained:</strong> Insights into practical Python implementations in data-driven projects</li>
+                        <li><strong>Networked:</strong> With Python developers and data scientists in the community</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ambassadorship Section -->
+    <section id="ambassadorship" class="section bg-alt" data-fx-mood="magenta">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">02</span>Representing</p>
+            <h2 class="section-title">Ambassadorship</h2>
+            <div class="bento-grid ambassador-grid">
+                <div class="bento-card large ambassador-expandable" id="ambassador-card">
+                    <div class="card-icon"><i class="fas fa-medal"></i></div>
+                    <h3>Ambassador Experience</h3>
+                    <p>Serving as an ambassador for various technology platforms and communities, I represent and promote innovative solutions while connecting students with industry opportunities.</p>
+                    <button type="button" class="expand-button" id="open-ambassador-modal" aria-haspopup="dialog">
+                        <span>See More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="bento-card accent">
+                    <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Impact</h3>
+                    <p>Through ambassadorship, I've helped numerous students discover their passion for technology and connected them with learning resources and career opportunities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambassador Modal -->
+    <div class="modal" id="ambassador-modal" role="dialog" aria-modal="true" aria-labelledby="ambassador-modal-title" aria-hidden="true">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <button type="button" class="modal-close" id="close-modal" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-medal"></i></div>
+                <h2 id="ambassador-modal-title">Ambassador Experience</h2>
+            </div>
+            <div class="modal-body">
+                <div class="experience-item">
+                    <h4><i class="fas fa-shield-alt"></i> Whoscall x Gogolook Ambassador (Digital Defender)</h4>
+                    <p class="experience-period">2024 – Present</p>
+                    <ul>
+                        <li>Promotes digital safety and awareness through educational campaigns about scam prevention and responsible online behavior</li>
+                        <li>Engages in community discussions and initiatives that empower students to stay safe online</li>
+                        <li><strong>Awarded First Place in the Whoscall x Gogolook Ambassador Program 2024</strong> for exceptional advocacy and leadership</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h4><i class="fas fa-store"></i> SM Student Ambassador</h4>
+                    <p class="experience-period">2025 – Present</p>
+                    <ul>
+                        <li>Collaborates with Rico Hizon and the SM in Focus team to promote student engagement in the program</li>
+                        <li>Encourages students to explore and subscribe to SM in Focus by sharing insights and promoting campus awareness</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h4><i class="fas fa-school"></i> School Ambassador</h4>
+                    <p class="experience-period">Asia Pacific College</p>
+                    <ul>
+                        <li>Represents the college at various events and activities</li>
+                        <li>Facilitates communication between students and the administration</li>
+                        <li>Promotes campus culture and student engagement initiatives</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leadership Modal -->
+    <div class="modal" id="leadership-modal" role="dialog" aria-modal="true" aria-labelledby="leadership-modal-title" aria-hidden="true">
+        <div class="modal-overlay" id="leadership-modal-overlay"></div>
+        <div class="modal-content">
+            <button type="button" class="modal-close" id="close-leadership-modal" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-users"></i></div>
+                <h2 id="leadership-modal-title">Community Leadership Experience</h2>
+            </div>
+            <div class="modal-body">
+                <div class="experience-item highlight">
+                    <h4><i class="fab fa-aws"></i> AWS Student Builder Group – Asia Pacific College</h4>
+                    <p class="experience-period">Makati, NCR · formerly AWS Cloud Club – Asia Pacific College</p>
+                    <p class="experience-role">Lead &amp; President (April 2026 – Present)</p>
+                    <ul>
+                        <li>Leads the group following its transition from AWS Cloud Club to AWS Student Builder Group – Asia Pacific College on April 30, 2026</li>
+                        <li><strong>Community of 70 members</strong> as of November 2026</li>
+                        <li>Chapter is part of the global AWS Student Builder Groups program, spanning 616+ campuses worldwide</li>
+                        <li>Writes event announcements and recaps for the group's page</li>
+                    </ul>
+                    <p class="experience-role">Founder Captain, AWS Cloud Club – Asia Pacific College (until April 2026)</p>
+                    <ul>
+                        <li>Founded the chapter as its Captain; the club became an officially recognized Asia Pacific College student organization on April 20, 2026</li>
+                    </ul>
+                    <p class="experience-role">Recognition – AWS Student User Group Philippines (Quarter 2, 2026)</p>
+                    <ul>
+                        <li><strong>1st Place</strong> – Technical Excellence</li>
+                        <li><strong>1st Place</strong> – Leadership Events Excellence</li>
+                        <li><strong>2nd Place</strong> – Diversity Excellence</li>
+                        <li><strong>3rd</strong> – Most Impactful Club</li>
+                    </ul>
+                    <p class="experience-role">Events &amp; Programs (2026)</p>
+                    <ul>
+                        <li><strong>May 21</strong> – AWS Launchpad, the chapter's first launch event, at the APC Auditorium. Spoke on a Deep Dive into Core Services (EC2, S3, and RDS)</li>
+                        <li><strong>June 26</strong> – YAKAP Health Caravan at Multi-Purpose Hall 1, in partnership with Clinicus BFRV, PhilHealth YAKAP, and Asia Pacific College. Free medical consultations, basic laboratory tests, medicines, and YAKAP registration for the APC community</li>
+                        <li><strong>July 10</strong> – Mini Org Fair at the APC Cafeteria</li>
+                        <li><strong>September 3</strong> – Org Fair booth at Multi-Purpose Hall 1 (Day 1), recruiting student builders of all skill levels</li>
+                        <li><strong>September 11</strong> – AWS Student Community Day Mega Manila 2026, hosted at Asia Pacific College. The group was an official venue partner; served as Officer – Tokens (volunteer) and partner organizer</li>
+                        <li><strong>October 17</strong> – Cloud Watch: Demo Day, an interactive serverless observability session where attendees generated live traffic for AWS CloudWatch metrics, logs, and alarms. Served as a student speaker</li>
+                        <li><strong>November 14 (upcoming)</strong> – Tech Barangay: AWS x WordPress x Notion, a one-day masterclass on the final day of SOCIT Fest 2026, with JPCS APC, WordPress Manila, and Notion. Cloud sandbox provided by Tutorials Dojo</li>
+                    </ul>
+                    <a href="https://www.facebook.com/awssbgapc" target="_blank" rel="noopener" class="card-link">
+                        <i class="fab fa-facebook"></i> Follow the group on Facebook
+                    </a>
+                </div>
+
+                <div class="experience-item">
+                    <h4><i class="fas fa-university"></i> Arellano University – ICT Club 2024</h4>
+                    <p class="experience-period">Pasay, NCR</p>
+                    <p class="experience-role">Treasurer</p>
+                    <ul>
+                        <li>Responsible for collecting and managing funds for the strand, ensuring accurate financial records</li>
+                        <li>Organized payments for jerseys and other items for the 2024 Intramurals</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item">
+                    <h4><i class="fas fa-award"></i> Arellano University – Research Project 2024</h4>
+                    <p class="experience-period">Pasay, NCR</p>
+                    <p class="experience-role">Research Leader</p>
+                    <ul>
+                        <li>Led a team to develop an educational application, motivating and guiding members to maximize their skills</li>
+                        <li>Managed project tasks, developed ideas, and delegated work among the team</li>
+                        <li><strong>Recognized as Best in Research Award</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item highlight">
+                    <h4><i class="fab fa-microsoft"></i> APC – Microsoft Community</h4>
+                    <p class="experience-period">Makati, NCR</p>
+                    <p class="experience-role">Events and Program Associate (Nov 2024 – 2025)</p>
+                    <ul>
+                        <li>Organizes and hosts events, responsible for creating the Activity Proposal Form (APF)</li>
+                        <li>Usher at Microsoft 10th Year Anniversary</li>
+                        <li>Attended Daytona – Developers Club Tour 2024</li>
+                    </ul>
+                    <p class="experience-role">Operations: Events Head (July 2025 – Present)</p>
+                    <ul>
+                        <li>Leads event planning and execution, ensuring smooth coordination among committees</li>
+                        <li>Manages activity proposals, logistics, and technical requirements for community events</li>
+                        <li>Guides members in handling event flow, documentation, and partnerships</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item highlight">
+                    <h4><i class="fas fa-shield-alt"></i> APC – Junior Information Systems Security Association</h4>
+                    <p class="experience-period">Makati, NCR</p>
+                    <p class="experience-role">Operations Associate (Nov 2024 – 2025)</p>
+                    <ul>
+                        <li>Organized and managed ushering duties and technical support for events</li>
+                        <li>Served as an online moderator during the Capture the Flag Workshop</li>
+                        <li>Assisted with event operations during the APC Capture the Flag 2024 competition</li>
+                        <li>Responsible for coordinating with event sub-documentation personnel to ensure complete and accurate coverage of event activities</li>
+                    </ul>
+                    <p class="experience-role">Relations Assistant Director (July 2025 – Present)</p>
+                    <ul>
+                        <li>Manages partnerships and communication with external organizations</li>
+                        <li>Coordinates collaborations and secures participation for events and workshops</li>
+                        <li>Drafts and manages professional emails, as well as activity forms required for events</li>
+                        <li>Supports the director in building and maintaining professional networks</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item highlight">
+                    <h4><i class="fas fa-laptop-code"></i> APC – Junior Philippine Computer Society</h4>
+                    <p class="experience-period">Makati, NCR</p>
+                    <p class="experience-role">Member (Nov 2024 – 2025)</p>
+                    <ul>
+                        <li>Actively participates in both internal and external events partnerships</li>
+                        <li>Attended CS EXPO 2024 held at FEU</li>
+                        <li>Attended Git: Branching and Collaboration Workshop</li>
+                        <li>Attended the JPCS National Geek Speaks event, a virtual gathering of schools affiliated with JPCS via Zoom</li>
+                        <li>Responsible for event documentation, including capturing photos and recording key details during activities such as Cloud Day</li>
+                        <li>Provided logistics assistance by reserving event venues and coordinating with higher management to obtain signatures on the Activity Proposal Form (APF) and Requisition Form (RF)</li>
+                    </ul>
+                    <p class="experience-role">External Relations Associate (Corporate Relations) (July 2025 – Present)</p>
+                    <ul>
+                        <li>Handles external partnerships and coordinates with corporate contacts</li>
+                        <li>Facilitates sponsorships, collaborations, and communication with industry partners</li>
+                        <li>Supports internal team by aligning external relations with organizational goals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Side Quests & Gigs Section -->
+    <section id="side-quests" class="section" data-fx-mood="aurora">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">03</span>2026 gigs</p>
+            <h2 class="section-title">Side Quests & Gigs</h2>
+            <div class="bento-grid side-quests-grid">
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-comments"></i></div>
+                    <h3>KKC Operations</h3>
+                    <p class="side-quest-role">Online Moderator Volunteer, Article Writer</p>
+                    <p class="side-quest-meta">2026</p>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-user-ninja"></i></div>
+                    <h3>Tutorials Dojo</h3>
+                    <p class="side-quest-role">Online Moderator, Events Volunteer, Article Writer</p>
+                    <p class="side-quest-meta">2026</p>
+                </div>
+                <div class="bento-card">
+                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/buildhers-code-with-color.webp | images/2026/buildhers-ambassadhers-call.webp" aria-label="View photos from AWS BuildHERs+">
+                        <img src="images/2026/buildhers-code-with-color.webp" alt="Group photo at AWS User Group BuildHERs+ Philippines' Code with Color event" class="side-quest-photo photo-full" width="1024" height="768" style="height: auto; aspect-ratio: auto 1024 / 768;" loading="lazy" decoding="async">
+                    </button>
+                    <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>AWS BuildHERs+</h3>
+                    <p class="side-quest-role">AmbassadHERS+ – Marketing Department</p>
+                    <p class="side-quest-meta">2026</p>
+                </div>
+                <div class="bento-card">
+                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/openai-admu-2026.webp" aria-label="View photos from OpenAI @ ADMU">
+                        <img src="images/2026/openai-admu-2026.webp" alt="Group selfie in front of the OpenAI screen at OpenAI @ ADMU" class="side-quest-photo" loading="lazy" decoding="async">
+                    </button>
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3>OpenAI @ ADMU</h3>
+                    <p class="side-quest-role">Event Volunteer</p>
+                    <p class="side-quest-meta">2026</p>
+                </div>
+                <div class="bento-card">
+                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/mega-manila-2026-team.webp | images/2026/mega-manila-2026-attendees.webp" aria-label="View photos from AWS Student Community Day Mega Manila 2026">
+                        <img src="images/2026/mega-manila-2026-team.webp" alt="Organizers and volunteers of AWS Student Community Day Mega Manila 2026 on stage at Asia Pacific College" class="side-quest-photo photo-full" width="1814" height="755" style="height: auto; aspect-ratio: auto 1814 / 755;" loading="lazy" decoding="async">
+                    </button>
+                    <div class="card-icon"><i class="fab fa-aws"></i></div>
+                    <h3>AWS Student Community Day Mega Manila 2026</h3>
+                    <p class="side-quest-role">Officer – Tokens (Volunteer) & Partner Organizer</p>
+                    <p class="side-quest-meta">2026</p>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-bug"></i></div>
+                    <h3>Lingua QA</h3>
+                    <p class="side-quest-role">QA Tester</p>
+                    <p class="side-quest-meta">2026 · 14 days</p>
+                </div>
+                <div class="bento-card">
+                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/appbuildersph-hackathon-2026.webp" aria-label="View photos from AppBuildersPH">
+                        <img src="images/2026/appbuildersph-hackathon-2026.webp" alt="Group photo of participants and organizers at the AppBuildersPH Hackathon 2026" class="side-quest-photo" loading="lazy" decoding="async">
+                    </button>
+                    <div class="card-icon"><i class="fas fa-camera"></i></div>
+                    <h3>AppBuildersPH</h3>
+                    <p class="side-quest-role">Event Volunteer / Usher & Photographer</p>
+                    <p class="side-quest-meta">2026</p>
+                    <a href="https://lnkd.in/p/gY-A6i_A" target="_blank" rel="noopener" class="card-link">
+                        <i class="fab fa-linkedin"></i> View LinkedIn post
+                    </a>
+                </div>
+                <div class="bento-card">
+                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/south-summit-2026.webp" aria-label="View photos from AWS Student Community Day South Summit 2026">
+                        <img src="images/2026/south-summit-2026.webp" alt="Group photo of attendees at AWS Student Community Day South Summit 2026 in Biñan" class="side-quest-photo" loading="lazy" decoding="async">
+                    </button>
+                    <div class="card-icon"><i class="fas fa-camera-retro"></i></div>
+                    <h3>AWS Student Community Day South Summit 2026</h3>
+                    <p class="side-quest-role">Core Team Photographer</p>
+                    <p class="side-quest-meta">2026</p>
+                    <a href="https://lnkd.in/p/gaYUmj2h" target="_blank" rel="noopener" class="card-link">
+                        <i class="fab fa-linkedin"></i> View LinkedIn post
+                    </a>
+                </div>
+                <div class="bento-card">
+                    <button type="button" class="side-quest-photo-btn" data-photos="images/2026/devday-exchange-manila.webp" aria-label="View photos from DevDay Exchange Community: Manila">
+                        <img src="images/2026/devday-exchange-manila.webp" alt="Group photo of attendees at DevDay Exchange Community: Manila" class="side-quest-photo" loading="lazy" decoding="async">
+                    </button>
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>DevDay Exchange Community: Manila</h3>
+                    <p class="side-quest-role">Event Volunteer / Usher</p>
+                    <p class="side-quest-meta">2026</p>
+                    <a href="https://luma.com/ujq875t4?tk=YUvuD8" target="_blank" rel="noopener" class="card-link">
+                        <i class="fas fa-calendar-alt"></i> View event on Luma
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-alt" data-fx-mood="ember">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">04</span>Say hello</p>
+            <h2 class="section-title">Let's work together</h2>
+            <div class="bento-grid contact-grid">
+                <div class="bento-card large">
+                    <div class="card-icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Get In Touch</h3>
+                    <p>I'm always open to discussing new opportunities, collaborations, or just having a chat about technology!</p>
+                    <a href="mailto:rodminaibe45@gmail.com" class="contact-email">
+                        <i class="fas fa-paper-plane"></i>
+                        rodminaibe45@gmail.com
+                    </a>
+                </div>
+                <div class="bento-card social-card">
+                    <h3>Social Links</h3>
+                    <div class="social-links">
+                        <a href="https://github.com/mochatakahashi" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/rodmina-ibe" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://www.facebook.com/rodminajhoy.ibe.735" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="https://www.instagram.com/rdmnjh.b_/" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@rodminajhoyibe" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-tiktok"></i>
+                            <span>TikTok</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Rodmina Jhoy Ibe. All rights reserved.</p>
+            <p>Built with passion for technology</p>
+        </div>
+    </footer>
+
+    <!-- AI Chat Assistant -->
+    <div id="ai-chat-widget">
+        <button type="button" id="ai-chat-toggle" class="ai-chat-btn" aria-label="Open AI Chat" aria-expanded="false" aria-controls="ai-chat-panel">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div id="ai-chat-panel" class="ai-chat-panel hidden" role="dialog" aria-label="AI Chat Assistant">
+            <div class="ai-chat-header">
+                <h3>Ask me anything!</h3>
+                <button type="button" id="ai-chat-close" class="ai-close-btn" aria-label="Close chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <iframe
+                data-src="https://cdn.botpress.cloud/webchat/v3.5/shareable.html?configUrl=https://files.bpcontent.cloud/2025/12/21/07/20251221071445-63MDJOTS.json"
+                style="width: 100%; height: 100%; border: none;"
+                title="AI Chat Assistant"
+            ></iframe>
+        </div>
+    </div>
+
+    <!-- Photo Viewer (Side Quests) -->
+    <div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+        <div class="photo-viewer-overlay" id="photo-viewer-overlay"></div>
+        <button type="button" class="photo-viewer-close" id="photo-viewer-close" aria-label="Close photo viewer">
+            <i class="fas fa-times"></i>
+        </button>
+        <button type="button" class="photo-viewer-nav prev" id="photo-viewer-prev" aria-label="Previous photo">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <figure class="photo-viewer-stage">
+            <img id="photo-viewer-img" alt="">
+            <figcaption id="photo-viewer-caption" aria-live="polite" aria-atomic="true"></figcaption>
+        </figure>
+        <button type="button" class="photo-viewer-nav next" id="photo-viewer-next" aria-label="Next photo">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script src="js/scroll-fx.js" defer></script>
+    <script src="js/cursor.js" defer></script>
+    <script type="module" src="js/mascot.js"></script>
+</body>
+</html>

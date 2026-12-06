@@ -39,11 +39,12 @@ const MASCOT_NAME = 'Mochi';
 const A11Y_NAME = `${MASCOT_NAME}, the cloud buddy`;
 
 /* ---------- Placement tables (spec §6.3) ---------- */
-const IDS = ['home', 'about', 'tech', 'leadership', 'ambassadorship', 'side-quests',
+/* Every page has a few of these sections (Home: home, highlights, latest); missing ones are skipped */
+const IDS = ['home', 'highlights', 'latest', 'about', 'tech', 'leadership', 'ambassadorship', 'side-quests',
   'articles', 'certificates', 'hobbies', 'gallery', 'contact', 'footer'];
-const SIDE = { home: 'right', about: 'left', tech: 'right', leadership: 'left', ambassadorship: 'right', 'side-quests': 'left',
+const SIDE = { home: 'right', highlights: 'left', latest: 'right', about: 'left', tech: 'right', leadership: 'left', ambassadorship: 'right', 'side-quests': 'left',
   articles: 'right', certificates: 'left', hobbies: 'right', gallery: 'left', contact: 'right', footer: 'left' };
-const STATION_Y = { home: .30, about: .30, tech: .45, leadership: .40, ambassadorship: .35, 'side-quests': .55, articles: .30,
+const STATION_Y = { home: .30, highlights: .35, latest: .35, about: .30, tech: .45, leadership: .40, ambassadorship: .35, 'side-quests': .55, articles: .30,
   certificates: .35, hobbies: .50, gallery: .30, contact: .40, footer: .40 };
 const SCALES_HOME = [1.3, 1, .8];
 const SCALES = [1, .8, .64];
@@ -55,6 +56,8 @@ const IDLE_T = { mode: 'idle', side: 'right', lean: 0 };
    d = desktop, s = short (<= 768px; also the touch "tap" wording when tap: true) */
 const LINES = {
   home: { d: `Hi! I'm ${MASCOT_NAME}, Rodmina's cloud buddy. Welcome aboard!` },
+  highlights: { d: 'The short version! Each card opens its own page.' },
+  latest: { d: 'Fresh articles! The rest are on the Articles page.' },
   about: { d: "Rodmina's goal? Becoming a skilled solutions architect." },
   tech: { d: 'AWS and Azure: my favorite kind of clouds!' },
   leadership: { d: 'Founder Captain of AWS Cloud Club – APC, now Lead & President!', s: 'From Founder Captain to Lead & President!' },

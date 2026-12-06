@@ -162,19 +162,24 @@
     }, { passive: true });
 
     if (window.matchMedia) {
-        const wideNav = window.matchMedia('(min-width: 1100px)');
+        const wideNav = window.matchMedia('(min-width: 768px)');
         const onWide = (e) => { if (e.matches) setMenu(false); };
         if (wideNav.addEventListener) wideNav.addEventListener('change', onWide);
         else if (wideNav.addListener) wideNav.addListener(onWide);
     }
 
     /* ---------- Section spy (IntersectionObserver, emits fx:section) ---------- */
-    const NAV_ALIAS = { footer: 'contact' };   // Articles now has its own nav link
+    // Each page marks its own menu link (aria-current="page" in the HTML). The highlight moves to
+    // "Contact" while the contact section or footer is on screen, then returns to the page's link.
+    const NAV_ALIAS = { footer: 'contact' };
     let spyTargets = [...doc.querySelectorAll('main section[id]')];
     if (!spyTargets.length) spyTargets = [...doc.querySelectorAll('section[id]')];
+    const firstSection = spyTargets.length ? spyTargets[0].id : 'home';
     const footerEl = doc.querySelector('.footer');
+    const pageLink = navLinks.find(l => l.getAttribute('aria-current') === 'page') || null;
+    const contactLink = navLinks.find(l => l.getAttribute('href') === '#contact') || null;
     let currentSection = null;
-    let lastSection = 'home';
+    let lastSection = firstSection;
 
     function setSection(id) {
         if (id === currentSection) return;
@@ -182,11 +187,8 @@
         currentSection = id;
         if (id !== 'footer') lastSection = id;
         const navId = NAV_ALIAS[id] || id;
-        navLinks.forEach(l => {
-            const on = l.getAttribute('href') === '#' + navId;
-            l.classList.toggle('active', on);
-            if (on) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
-        });
+        const activeLink = navId === 'contact' && contactLink ? contactLink : pageLink;
+        navLinks.forEach(l => l.classList.toggle('active', l === activeLink));
         FX.emit('section', {
             id, prev, navId,
             index: id === 'footer' ? spyTargets.length : spyTargets.findIndex(s => s.id === id)
@@ -210,9 +212,21 @@
         }, { threshold: 0.5 }).observe(footerEl);
     }
 
+    /* ---------- Arriving with a #section link (e.g. experience.html#side-quests from Home) ---------- */
+    // The page's smooth scroll-behavior can leave a fresh page at the top; jump to the section instantly.
+    if (location.hash.length > 1) {
+        let hashTarget = null;
+        try { hashTarget = doc.querySelector(location.hash); } catch (err) { /* not a valid selector */ }
+        if (hashTarget) {
+            const jump = () => { if (scrollY < 4) hashTarget.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+            jump();
+            window.addEventListener('load', jump, { once: true });
+        }
+    }
+
     // One rect pass at load only
-    setSection(scrollY < innerHeight * 0.5 ? 'home'
-        : (spyTargets.find(s => s.getBoundingClientRect().bottom > innerHeight * 0.5)?.id || 'home'));
+    setSection(scrollY < innerHeight * 0.5 ? firstSection
+        : (spyTargets.find(s => s.getBoundingClientRect().bottom > innerHeight * 0.5)?.id || firstSection));
 
     /* ---------- Scroll-driven states ---------- */
     if (navbar) FX.onScroll(s => navbar.classList.toggle('is-scrolled', s.y > 24));
@@ -584,9 +598,10 @@
         });
     });
 
-    /* ---------- Articles: category filters + "See more" ---------- */
+    /* ---------- Articles: category filters (+ optional "See more") ---------- */
     // Without JS every article stays visible, and the filter bar and button stay hidden.
-    //   All          → the newest ARTICLES_SHOWN cards, plus "See more articles (n)"
+    //   All          → every card; or, when the page has a "See more" button,
+    //                  the newest ARTICLES_SHOWN cards plus "See more articles (n)"
     //   a category   → every card with that data-category, no button
     const articlesGrid = doc.getElementById('articles-grid');
     const articlesToggle = doc.getElementById('articles-toggle');
@@ -604,7 +619,7 @@
 
         const renderArticles = () => {
             const matching = articleCards.filter(card => inFilter(card, articleFilter));
-            const limited = articleFilter === 'all' && !articlesExpanded;
+            const limited = !!articlesToggle && articleFilter === 'all' && !articlesExpanded;
             articleCards.forEach(card => {
                 card.hidden = !matching.includes(card) || (limited && matching.indexOf(card) >= ARTICLES_SHOWN);
             });
