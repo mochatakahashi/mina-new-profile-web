@@ -60,7 +60,7 @@ const LINES = {
   leadership: { d: 'Founder Captain of AWS Cloud Club – APC, now Lead & President!', s: 'From Founder Captain to Lead & President!' },
   ambassadorship: { d: 'First Place, Whoscall x Gogolook Ambassador Program 2024!' },
   'side-quests': { d: 'Nine side quests in 2026: moderator, writer, volunteer, photographer…', s: 'Nine side quests in 2026. Tap a photo!' },
-  articles: { d: 'Two event recaps, written for Kaka Computer.' },
+  articles: { d: 'Eight articles for Kaka Computer, Tutorials Dojo and AWS Builder Center!', s: 'Eight articles, from event recaps to AI model reviews!' },
   certificates: { d: 'TESDA NC2 certified, and pursuing more cloud certifications.' },
   hobbies: { d: 'Off the clock: reading, music, photography and exploring nature.', s: 'Beyond tech: reading, music, photography, nature.' },
   gallery: { d: 'Pick a year, then click any photo to open it.', s: 'Pick a year, then tap any photo to open it.', tap: true },
