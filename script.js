@@ -580,6 +580,38 @@
         });
     });
 
+    /* ---------- Articles: newest few first, "See more" reveals the rest ---------- */
+    // Without JS every article stays visible; the button only appears when this runs.
+    const articlesGrid = doc.getElementById('articles-grid');
+    const articlesToggle = doc.getElementById('articles-toggle');
+    const ARTICLES_SHOWN = 4;
+    const extraArticles = articlesGrid ? [...articlesGrid.children].slice(ARTICLES_SHOWN) : [];
+
+    if (articlesToggle && extraArticles.length) {
+        const articlesLabel = articlesToggle.querySelector('.articles-toggle-label');
+        const setArticlesExpanded = (expanded) => {
+            extraArticles.forEach(card => { card.hidden = !expanded; });
+            articlesToggle.setAttribute('aria-expanded', String(expanded));
+            articlesToggle.classList.toggle('is-expanded', expanded);
+            articlesLabel.textContent = expanded ? 'See fewer articles' : `See more articles (${extraArticles.length})`;
+            FX.emit('layout', { reason: 'articles' });
+        };
+
+        setArticlesExpanded(false);
+        articlesToggle.hidden = false;
+        articlesToggle.addEventListener('click', () => {
+            const expand = articlesToggle.getAttribute('aria-expanded') !== 'true';
+            // Collapsing removes cards ABOVE the button, which would fling it off the top of the screen.
+            // Keep the button at the same spot on screen: measure before, then scroll by how far it moved.
+            const topBefore = articlesToggle.getBoundingClientRect().top;
+            setArticlesExpanded(expand);
+            if (!expand) {
+                const moved = articlesToggle.getBoundingClientRect().top - topBefore;
+                if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
+            }
+        });
+    }
+
     /* ---------- Unified keyboard handler: Escape priority + modal Tab trap ---------- */
     doc.addEventListener('keydown', (e) => {
         if (e.key === 'Tab') { trapModalFocus(e); return; }

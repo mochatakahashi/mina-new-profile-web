@@ -716,7 +716,7 @@
         <div class="container">
             <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">06</span>Writing</p>
             <h2 class="section-title">Articles</h2>
-            <div class="bento-grid articles-grid">
+            <div class="bento-grid articles-grid" id="articles-grid">
                 <div class="bento-card">
                     <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
                     <h3>Build Beyond in Davao: Inside AWS Student Community Day Mindanao 2026</h3>
@@ -789,6 +789,12 @@
                         <i class="fas fa-book-open"></i> Read article
                     </a>
                 </div>
+            </div>
+            <div class="articles-more">
+                <button type="button" class="btn btn-secondary articles-toggle" id="articles-toggle" aria-controls="articles-grid" aria-expanded="false" hidden>
+                    <span class="articles-toggle-label">See more articles</span>
+                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
     </section>

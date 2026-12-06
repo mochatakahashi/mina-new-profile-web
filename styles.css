@@ -1514,7 +1514,28 @@ html.fx-touch .side-quest-photo-btn::after { opacity: 1; }
   background: rgba(244,114,182,.10);
   color: var(--accent-2);
   border-color: rgba(244,114,182,.25);
+  /* Always one line: "Written for AWS Builder Center" is long in a spaced-out mono font */
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: .1em;
 }
+@media (max-width: 480px) {
+  .articles-grid .bento-card .side-quest-meta { letter-spacing: .04em; }
+}
+@media (max-width: 360px) {
+  .articles-grid .bento-card .side-quest-meta { letter-spacing: 0; }
+}
+/* "See more articles" / "See fewer articles" toggle under the grid */
+.articles-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+.articles-toggle i { transition: transform var(--dur-base) var(--ease-standard); }
+.articles-toggle.is-expanded i { transform: rotate(180deg); }
 [data-theme="light"] .articles-grid .bento-card .side-quest-meta {
   background: rgba(190,24,93,.07);
   border-color: rgba(190,24,93,.2);
