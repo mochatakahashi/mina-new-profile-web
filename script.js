@@ -113,6 +113,10 @@
         const focusInside = navMenu.contains(doc.activeElement);
         menuOpen = open;
         navMenu.classList.toggle('active', open);
+        // Dim the page behind the phone menu and stop it scrolling underneath
+        const scrim = doc.querySelector('.nav-scrim');
+        if (scrim) scrim.hidden = !open;
+        doc.documentElement.classList.toggle('nav-open', open);
         if (hamburger) {
             hamburger.classList.toggle('is-open', open);
             hamburger.setAttribute('aria-expanded', String(open));
@@ -165,7 +169,7 @@
     }
 
     /* ---------- Section spy (IntersectionObserver, emits fx:section) ---------- */
-    const NAV_ALIAS = { articles: 'side-quests', footer: 'contact' };
+    const NAV_ALIAS = { footer: 'contact' };   // Articles now has its own nav link
     let spyTargets = [...doc.querySelectorAll('main section[id]')];
     if (!spyTargets.length) spyTargets = [...doc.querySelectorAll('section[id]')];
     const footerEl = doc.querySelector('.footer');
