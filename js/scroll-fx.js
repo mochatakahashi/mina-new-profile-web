@@ -64,6 +64,22 @@
         });
     });
 
+    // Article category switch: the cards now showing cascade in again (like the gallery tabs)
+    FX.on('articles', () => {
+        const grid = doc.getElementById('articles-grid');
+        if (!grid || !revealOn()) return;
+        const cards = [...grid.children].filter(card => !card.hidden);
+        cards.forEach(card => {
+            card.classList.remove('rv-in', 'rv-now');
+            if (revealIO) revealIO.unobserve(card);
+        });
+        void grid.offsetHeight;   // one reflow so the animation restarts
+        cards.forEach((card, i) => {
+            card.style.setProperty('--rv-delay', Math.min(i, 7) * 70 + 'ms');
+            card.classList.add('rv-in');
+        });
+    });
+
     // Printing always shows everything
     window.addEventListener('beforeprint', () => targets.forEach(revealNow));
 

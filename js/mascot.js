@@ -697,7 +697,7 @@ async function start(FX) {
       if (!secEl) return null;
       anchorEl = secEl.querySelector('.section-title');
       avoidEls = [secEl.querySelector('.section-eyebrow'), anchorEl];
-      contentEl = [...secEl.querySelectorAll('.gallery-tabs, .bento-grid')].find(n => n.offsetHeight > 0) || null;
+      contentEl = [...secEl.querySelectorAll('.gallery-tabs, .article-filters, .bento-grid')].find(n => n.offsetHeight > 0) || null;
       boxEl = [...secEl.querySelectorAll('.bento-grid')].find(n => n.offsetWidth > 0) || secEl.querySelector('.container');
     }
     const s = rectOf(secEl, ySc);
@@ -1113,9 +1113,11 @@ async function start(FX) {
   const W = { x: NaN, y: NaN, k: NaN }, attrs = {};
   function writePos(force) {
     const k = st.s * A.pop / 1.3;
-    if (force || Math.abs(st.x - W.x) > .05) { W.x = st.x; el.style.setProperty('--m-x', st.x.toFixed(2) + 'px'); }
-    if (force || Math.abs(st.y - W.y) > .05) { W.y = st.y; el.style.setProperty('--m-y', st.y.toFixed(2) + 'px'); }
-    if (force || Math.abs(k - W.k) > .0005) { W.k = k; el.style.setProperty('--m-scale', k.toFixed(4)); }
+    // "!(diff <= eps)" is also true while W is still NaN (nothing written yet). A plain "diff > eps"
+    // is false against NaN, which left Mochi unplaced when a page opened mid-way (e.g. /#articles).
+    if (force || !(Math.abs(st.x - W.x) <= .05)) { W.x = st.x; el.style.setProperty('--m-x', st.x.toFixed(2) + 'px'); }
+    if (force || !(Math.abs(st.y - W.y) <= .05)) { W.y = st.y; el.style.setProperty('--m-y', st.y.toFixed(2) + 'px'); }
+    if (force || !(Math.abs(k - W.k) <= .0005)) { W.k = k; el.style.setProperty('--m-scale', k.toFixed(4)); }
   }
   function setAttr(name, v) {
     if (attrs[name] === v) return;

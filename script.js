@@ -580,36 +580,82 @@
         });
     });
 
-    /* ---------- Articles: newest few first, "See more" reveals the rest ---------- */
-    // Without JS every article stays visible; the button only appears when this runs.
+    /* ---------- Articles: category filters + "See more" ---------- */
+    // Without JS every article stays visible, and the filter bar and button stay hidden.
+    //   All          → the newest ARTICLES_SHOWN cards, plus "See more articles (n)"
+    //   a category   → every card with that data-category, no button
     const articlesGrid = doc.getElementById('articles-grid');
     const articlesToggle = doc.getElementById('articles-toggle');
+    const articleFilterBar = doc.querySelector('.article-filters');
+    const articlesStatus = doc.getElementById('articles-status');
     const ARTICLES_SHOWN = 4;
-    const extraArticles = articlesGrid ? [...articlesGrid.children].slice(ARTICLES_SHOWN) : [];
 
-    if (articlesToggle && extraArticles.length) {
-        const articlesLabel = articlesToggle.querySelector('.articles-toggle-label');
-        const setArticlesExpanded = (expanded) => {
-            extraArticles.forEach(card => { card.hidden = !expanded; });
-            articlesToggle.setAttribute('aria-expanded', String(expanded));
-            articlesToggle.classList.toggle('is-expanded', expanded);
-            articlesLabel.textContent = expanded ? 'See fewer articles' : `See more articles (${extraArticles.length})`;
+    if (articlesGrid) {
+        const articleCards = [...articlesGrid.children];
+        const filterButtons = articleFilterBar ? [...articleFilterBar.querySelectorAll('.article-filter')] : [];
+        const articlesLabel = articlesToggle && articlesToggle.querySelector('.articles-toggle-label');
+        const inFilter = (card, filter) => filter === 'all' || card.dataset.category === filter;
+        let articleFilter = 'all';
+        let articlesExpanded = false;
+
+        const renderArticles = () => {
+            const matching = articleCards.filter(card => inFilter(card, articleFilter));
+            const limited = articleFilter === 'all' && !articlesExpanded;
+            articleCards.forEach(card => {
+                card.hidden = !matching.includes(card) || (limited && matching.indexOf(card) >= ARTICLES_SHOWN);
+            });
+            const extra = articleFilter === 'all' ? matching.length - ARTICLES_SHOWN : 0;
+            if (articlesToggle) {
+                articlesToggle.hidden = extra <= 0;
+                articlesToggle.setAttribute('aria-expanded', String(articlesExpanded));
+                articlesToggle.classList.toggle('is-expanded', articlesExpanded);
+                if (articlesLabel) articlesLabel.textContent = articlesExpanded ? 'See fewer articles' : `See more articles (${extra})`;
+            }
             FX.emit('layout', { reason: 'articles' });
+            return articleCards.filter(card => !card.hidden).length;
         };
 
-        setArticlesExpanded(false);
-        articlesToggle.hidden = false;
-        articlesToggle.addEventListener('click', () => {
-            const expand = articlesToggle.getAttribute('aria-expanded') !== 'true';
-            // Collapsing removes cards ABOVE the button, which would fling it off the top of the screen.
-            // Keep the button at the same spot on screen: measure before, then scroll by how far it moved.
-            const topBefore = articlesToggle.getBoundingClientRect().top;
-            setArticlesExpanded(expand);
-            if (!expand) {
-                const moved = articlesToggle.getBoundingClientRect().top - topBefore;
-                if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
-            }
+        // Counts come from the cards, so adding an article never needs a number changed by hand
+        filterButtons.forEach(btn => {
+            const filter = btn.dataset.filter;
+            const count = btn.querySelector('.filter-count');
+            if (count) count.textContent = articleCards.filter(card => inFilter(card, filter)).length;
+            btn.addEventListener('click', () => {
+                if (filter === articleFilter) return;
+                articleFilter = filter;
+                articlesExpanded = false;
+                filterButtons.forEach(b => {
+                    const on = b === btn;
+                    b.classList.toggle('active', on);
+                    b.setAttribute('aria-pressed', String(on));
+                });
+                const shown = renderArticles();
+                FX.emit('articles', { filter });          // scroll-fx cascades the cards in
+                if (articlesStatus) {
+                    articlesStatus.textContent = filter === 'all'
+                        ? `Showing ${shown} of ${articleCards.length} articles`
+                        : `Showing ${shown} ${btn.dataset.label} article${shown === 1 ? '' : 's'}`;
+                }
+            });
         });
+
+        renderArticles();
+        if (articleFilterBar && filterButtons.length) articleFilterBar.hidden = false;
+
+        if (articlesToggle) {
+            articlesToggle.addEventListener('click', () => {
+                const expand = !articlesExpanded;
+                // Collapsing removes cards ABOVE the button, which would fling it off the top of the screen.
+                // Keep the button at the same spot on screen: measure before, then scroll by how far it moved.
+                const topBefore = articlesToggle.getBoundingClientRect().top;
+                articlesExpanded = expand;
+                renderArticles();
+                if (!expand) {
+                    const moved = articlesToggle.getBoundingClientRect().top - topBefore;
+                    if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
+                }
+            });
+        }
     }
 
     /* ---------- Unified keyboard handler: Escape priority + modal Tab trap ---------- */

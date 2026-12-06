@@ -716,8 +716,16 @@
         <div class="container">
             <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">06</span>Writing</p>
             <h2 class="section-title">Articles</h2>
+            <!-- Category filters: shown by script.js; counts are filled in from the cards -->
+            <div class="article-filters" role="group" aria-label="Filter articles by category" hidden>
+                <button type="button" class="article-filter active" data-filter="all" data-label="All" aria-pressed="true">All <span class="filter-count"></span></button>
+                <button type="button" class="article-filter" data-filter="community" data-label="Community" aria-pressed="false">Community <span class="filter-count"></span></button>
+                <button type="button" class="article-filter" data-filter="technical" data-label="Technical" aria-pressed="false">Technical <span class="filter-count"></span></button>
+                <button type="button" class="article-filter" data-filter="ai-news" data-label="AI News" aria-pressed="false">AI News <span class="filter-count"></span></button>
+            </div>
+            <p class="sr-only" id="articles-status" aria-live="polite"></p>
             <div class="bento-grid articles-grid" id="articles-grid">
-                <div class="bento-card">
+                <div class="bento-card" data-category="community">
                     <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
                     <h3>Build Beyond in Davao: Inside AWS Student Community Day Mindanao 2026</h3>
                     <p class="side-quest-meta">Written for Tutorials Dojo</p>
@@ -726,7 +734,7 @@
                         <i class="fas fa-book-open"></i> Read article
                     </a>
                 </div>
-                <div class="bento-card">
+                <div class="bento-card" data-category="community">
                     <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
                     <h3>Tutorials Dojo Community Mini Davao Meetup: Where Manila and Davao Builders Met</h3>
                     <p class="side-quest-meta">Written for Tutorials Dojo</p>
@@ -735,7 +743,7 @@
                         <i class="fas fa-book-open"></i> Read article
                     </a>
                 </div>
-                <div class="bento-card">
+                <div class="bento-card" data-category="technical">
                     <div class="card-icon"><i class="fas fa-database"></i></div>
                     <h3>What Our Student Event Taught Me About DynamoDB Reads</h3>
                     <p class="side-quest-meta">Written for AWS Builder Center</p>
@@ -744,7 +752,7 @@
                         <i class="fas fa-book-open"></i> Read article
                     </a>
                 </div>
-                <div class="bento-card">
+                <div class="bento-card" data-category="technical">
                     <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
                     <h3>Building Our Student Org's Event Tracker on AWS: What One Busy Day Taught Me</h3>
                     <p class="side-quest-meta">Written for Tutorials Dojo</p>
@@ -753,7 +761,7 @@
                         <i class="fas fa-book-open"></i> Read article
                     </a>
                 </div>
-                <div class="bento-card">
+                <div class="bento-card" data-category="ai-news">
                     <div class="card-icon"><i class="fas fa-satellite-dish"></i></div>
                     <h3>AI Release Radar: Claude Fable 5.2</h3>
                     <p class="side-quest-meta">Written for Tutorials Dojo</p>
@@ -762,7 +770,7 @@
                         <i class="fas fa-book-open"></i> Read article
                     </a>
                 </div>
-                <div class="bento-card">
+                <div class="bento-card" data-category="ai-news">
                     <div class="card-icon"><i class="fas fa-satellite-dish"></i></div>
                     <h3>AI Release Radar: GPT-6.2 Astra</h3>
                     <p class="side-quest-meta">Written for Tutorials Dojo</p>
@@ -771,7 +779,7 @@
                         <i class="fas fa-book-open"></i> Read article
                     </a>
                 </div>
-                <div class="bento-card">
+                <div class="bento-card" data-category="community">
                     <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
                     <h3>AppBuildersPH Hackathon 2026: 24 Hours to Build, Ship, and Demo</h3>
                     <p class="side-quest-meta">Written for Kaka Computer</p>
@@ -780,7 +788,7 @@
                         <i class="fas fa-book-open"></i> Read article
                     </a>
                 </div>
-                <div class="bento-card">
+                <div class="bento-card" data-category="community">
                     <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
                     <h3>Cloud x AI at South Summit 2026: A Day of Building, Growing, and Leading</h3>
                     <p class="side-quest-meta">Written for Kaka Computer</p>
