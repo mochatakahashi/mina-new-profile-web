@@ -128,7 +128,8 @@ try {
             console.log(`saved audio/${name}.mp3 (${Math.round(data.length / 1024)} KB)`);
         } catch (err) {
             console.log('not made: ' + err.message);
-            if (err.status !== 401) { failed++; continue; }
+            // Running out of credits is also a 401, and another key of the same account won't help
+            if (err.status !== 401 || /credit|quota/i.test(err.message)) { failed++; continue; }
             console.log(`\nElevenLabs did not accept that key (${key.length} characters). Copy the whole key again, and check that it allows Sound Effects and Music.`);
             if (process.env.ELEVENLABS_API_KEY) throw new Error('Nothing more was made.');
             key = await askForKey();
