@@ -184,6 +184,7 @@
     <link rel="stylesheet" href="css/scroll-fx.css">
     <link rel="stylesheet" href="css/scroll-scenes.css">
     <link rel="stylesheet" href="css/contact-form.css">
+    <link rel="stylesheet" href="css/ask-mochi.css">
     <link rel="stylesheet" href="css/mascot.css">
     <link rel="stylesheet" href="css/cursor.css">
 </head>
@@ -706,21 +707,17 @@
 
     <!-- AI Chat Assistant -->
     <div id="ai-chat-widget">
-        <button type="button" id="ai-chat-toggle" class="ai-chat-btn" aria-label="Open AI Chat" aria-expanded="false" aria-controls="ai-chat-panel">
+        <button type="button" id="ai-chat-toggle" class="ai-chat-btn" aria-label="Ask Mochi" aria-expanded="false" aria-controls="ai-chat-panel">
             <i class="fas fa-robot"></i>
         </button>
-        <div id="ai-chat-panel" class="ai-chat-panel hidden" role="dialog" aria-label="AI Chat Assistant">
+        <div id="ai-chat-panel" class="ai-chat-panel hidden" role="dialog" aria-label="Ask Mochi">
             <div class="ai-chat-header">
-                <h3>Ask me anything!</h3>
+                <h3>Ask Mochi</h3>
                 <button type="button" id="ai-chat-close" class="ai-close-btn" aria-label="Close chat">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <iframe
-                data-src="https://cdn.botpress.cloud/webchat/v3.5/shareable.html?configUrl=https://files.bpcontent.cloud/2025/12/21/07/20251221071445-63MDJOTS.json"
-                style="width: 100%; height: 100%; border: none;"
-                title="AI Chat Assistant"
-            ></iframe>
+            <div class="ask-mochi" data-ask-mochi></div>
         </div>
     </div>
 
@@ -744,6 +741,7 @@
 
     <script src="script.js" defer></script>
     <script src="js/contact-form.js" defer></script>
+    <script src="js/ask-mochi.js" defer></script>
     <script src="js/scroll-scenes.js" defer></script>
     <script src="js/scroll-fx.js" defer></script>
     <script src="js/sound.js" defer></script>

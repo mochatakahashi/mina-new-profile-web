@@ -333,24 +333,18 @@
     console.log('%c👋 Welcome to my portfolio!', 'color: #8b5cf6; font-size: 20px; font-weight: bold;');
     console.log('%cInterested in the code? Check out the GitHub repo!', 'color: #ec4899; font-size: 14px;');
 
-    /* ---------- AI chat widget (lazy iframe, focus return, FX.openChat/closeChat) ---------- */
+    /* ---------- Ask Mochi panel (open, close, focus return; the chat itself is js/ask-mochi.js) ---------- */
     const aiChatToggle = doc.getElementById('ai-chat-toggle');
     const aiChatPanel = doc.getElementById('ai-chat-panel');
     const aiChatClose = doc.getElementById('ai-chat-close');
-    const chatFrame = aiChatPanel ? aiChatPanel.querySelector('iframe') : null;
     let chatOpen = false;
     let chatOpener = null;
-
-    function loadChat() {
-        if (chatFrame && chatFrame.dataset.src && !chatFrame.getAttribute('src')) chatFrame.src = chatFrame.dataset.src;
-    }
 
     const isShown = (el) => !!el && el.isConnected && el.offsetParent !== null
         && getComputedStyle(el).visibility !== 'hidden';
 
     function openChat(source) {
         if (!aiChatPanel || chatOpen) return;
-        loadChat();
         chatOpen = true;
         aiChatPanel.classList.remove('hidden');
         if (aiChatToggle) aiChatToggle.setAttribute('aria-expanded', 'true');
@@ -358,7 +352,9 @@
             || (FX._chatOpener instanceof HTMLElement ? FX._chatOpener : null)
             || aiChatToggle;
         FX._chatOpener = null;
-        setTimeout(() => { if (chatOpen && aiChatClose) aiChatClose.focus(); }, 50);
+        // Start in the question box, except on touch screens where the keyboard would cover the chat
+        const box = matchMedia('(hover: hover) and (pointer: fine)').matches ? aiChatPanel.querySelector('.mochi-input') : null;
+        setTimeout(() => { if (chatOpen && (box || aiChatClose)) (box || aiChatClose).focus(); }, 50);
         FX.emit('chat', { open: true, source: (chatOpener && chatOpener.id) || '' });
     }
 
@@ -378,8 +374,6 @@
     }
 
     if (aiChatToggle) {
-        aiChatToggle.addEventListener('pointerenter', loadChat, { once: true });
-        aiChatToggle.addEventListener('focus', loadChat, { once: true });
         aiChatToggle.addEventListener('click', () => (chatOpen ? closeChat() : openChat(aiChatToggle)));
     }
     if (aiChatClose) aiChatClose.addEventListener('click', closeChat);
