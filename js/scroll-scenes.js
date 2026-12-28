@@ -60,6 +60,7 @@
     guard('story', () => {
         const section = doc.getElementById('story');
         if (!section) return;
+        const title = section.querySelector('.story-title');
         const stage = section.querySelector('.story-stage');
         const lines = [...section.querySelectorAll('.story-line')];
 
@@ -85,10 +86,11 @@
         });
 
         // Per line: [fade in from, to], [words light from, to], [fade out from, to]. The last one stays.
+        // Each line is gone before the next one appears, because they share the same spot.
         const CUES = [
-            { in: [-1, -0.5], words: [0.06, 0.27], out: [0.35, 0.42] },
-            { in: [0.37, 0.44], words: [0.40, 0.60], out: [0.67, 0.74] },
-            { in: [0.69, 0.76], words: [0.72, 0.90], out: [2, 3] }
+            { in: [-1, -0.5], words: [0.06, 0.27], out: [0.33, 0.385] },
+            { in: [0.385, 0.44], words: [0.41, 0.60], out: [0.65, 0.705] },
+            { in: [0.705, 0.76], words: [0.73, 0.90], out: [2, 3] }
         ];
         let top = 0, travel = 1, lead = 0, finished = false;
 
@@ -103,8 +105,9 @@
                     return;
                 }
                 lead = stage.offsetHeight * 0.55;   // starts while the scene is still sliding in
-                top = pageTop(section) - lead;
-                travel = Math.max(1, section.offsetHeight - stage.offsetHeight + lead);
+                const intro = title ? title.offsetTop + title.offsetHeight : 0;   // the heading above the scene
+                top = pageTop(section) + intro - lead;
+                travel = Math.max(1, section.offsetHeight - intro - stage.offsetHeight + lead);
             },
             target: (y) => clamp01((y - top) / travel),
             apply(p) {
