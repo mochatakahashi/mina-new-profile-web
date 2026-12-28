@@ -78,7 +78,7 @@ html.fx-motion .is-thinking i:nth-of-type(3) { animation-delay: .3s; }
 .mochi-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 
 /* ---------- Question box ---------- */
-.mochi-form { flex-shrink: 0; display: flex; gap: .6rem; padding: .8rem 1rem .5rem; border-top: 1px solid var(--glass-border); }
+.mochi-form { flex-shrink: 0; display: flex; gap: .6rem; padding: .8rem 1rem; border-top: 1px solid var(--glass-border); }
 .mochi-input {
     flex: 1 1 auto;
     min-width: 0;
@@ -106,21 +106,13 @@ html.fx-motion .is-thinking i:nth-of-type(3) { animation-delay: .3s; }
     cursor: pointer;
 }
 .mochi-send:disabled { opacity: .6; cursor: progress; }
-.mochi-note {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    margin: 0;
-    padding: 0 1rem .7rem;
-    color: var(--text-3);
-    font: 400 var(--fs-xs)/1.4 var(--font-sans);
-}
+/* Clear chat only shows once there is a chat to clear */
 .mochi-clear {
     flex-shrink: 0;
-    visibility: hidden;
+    align-self: flex-end;
+    display: none;
     min-height: 32px;
+    margin: 0 1rem .5rem;
     padding: 0 .25rem;
     border: 0;
     background: none;
@@ -129,7 +121,8 @@ html.fx-motion .is-thinking i:nth-of-type(3) { animation-delay: .3s; }
     text-decoration: underline;
     cursor: pointer;
 }
-.has-chat .mochi-clear { visibility: visible; }
+.has-chat .mochi-clear { display: block; }
+.has-chat .mochi-form { padding-bottom: .35rem; }
 .mochi-send:focus-visible, .mochi-clear:focus-visible, .mochi-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* Read by screen readers, not shown */
@@ -151,8 +144,8 @@ html.fx-motion .is-thinking i:nth-of-type(3) { animation-delay: .3s; }
     }
     .ai-chat-header { padding-block: .35rem; }
     .mochi-log { padding-block: .75rem; }
-    .mochi-form { padding-top: .5rem; padding-bottom: .3rem; }
-    .mochi-note { padding-bottom: .35rem; }
+    .mochi-form { padding-block: .5rem; }
+    .mochi-clear { margin-bottom: .25rem; }
     .has-chat .mochi-chips { display: none; }
 }
 /* A mouse can't swipe, so the quick questions get a thin scrollbar */

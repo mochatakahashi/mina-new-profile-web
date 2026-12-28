@@ -98,9 +98,7 @@
     const send = el('button', { type: 'submit', class: 'mochi-send', 'aria-label': 'Send' }, el('i', { class: 'fas fa-paper-plane', 'aria-hidden': 'true' }));
     const form = el('form', { class: 'mochi-form' }, el('label', { class: 'mochi-label', for: 'mochi-question', text: 'Your question' }), input, send);
     const clear = el('button', { type: 'button', class: 'mochi-clear', text: 'Clear chat' });
-    const note = el('p', { class: 'mochi-note' },
-        el('span', { text: AI_URL ? 'Mochi is an AI and can be wrong. Please don’t share private details.' : 'Quick answers from this website.' }), clear);
-    mount.append(log, chips, form, note);
+    mount.append(log, chips, form, clear);
 
     /* ---------- Messages ---------- */
     let messages = [];
