@@ -9,7 +9,7 @@ Description: Ask Mochi - answers visitor questions from the portfolio website (L
 #   - It is allowed to use one AI model through its own IAM role, so there is no key to leak.
 #   - DynamoDB counts questions. When a limit is reached, the website uses prepared answers.
 #
-# Set it up: AWS Console > CloudFormation > Create stack > Upload a template file.
+# Set it up: AWS Console > Singapore (closest to visitors in the Philippines) > CloudFormation > Create stack > Upload a template file.
 # Then copy MochiUrl from the Outputs tab into AI_URL in js/ask-mochi.js.
 # Change it later: CloudFormation > ask-mochi > Update stack > Make a direct update > Replace existing template.
 # Remove everything: delete the stack.

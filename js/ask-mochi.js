@@ -11,7 +11,7 @@
 (function () {
     'use strict';
 
-    const AI_URL = 'https://hkuhl3yxrir3o2mq5xugigshrq0azgjz.lambda-url.us-east-1.on.aws/';
+    const AI_URL = 'https://7yaut6khvt5e4lkdubmlayy77m0zarox.lambda-url.ap-southeast-1.on.aws/';
     const TIMEOUT = 20000;
     const MAX_QUESTION = 500;      // same limit as in aws/ask-mochi.yaml
     const KEEP = 20;               // messages remembered while the visitor moves between pages
