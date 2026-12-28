@@ -1,9 +1,10 @@
 /* =========================================================================
-   sound.js — optional sound effects and soft background music.
+   sound.js — optional sound effects and relaxing hotel lobby jazz.
    Always starts silent: nothing is downloaded or played until the visitor presses the
    speaker button. The choice is remembered on their device.
-   The audio files are made once with ElevenLabs (tools/make-sounds.mjs) and live in /audio,
-   so visits never call ElevenLabs and no key is on the site. If an effect file is missing,
+   The files live in /audio. The effects were made once with ElevenLabs (tools/make-sounds.mjs),
+   so visits never call ElevenLabs and no key is on the site. The music is an original tune
+   whose last bar (3 seconds) only rings out, under the first bar. If an effect file is missing,
    a simple built-in tone plays instead; if the music is missing, there is just no music.
    ========================================================================= */
 (function () {
@@ -14,7 +15,7 @@
     const themeToggle = document.getElementById('theme-toggle');
     if (!FX || !AudioCtx || !themeToggle) return;
 
-    const MUSIC = { src: 'audio/music.mp3', volume: 0.22, blend: 3 };   // blend: seconds of overlap when it loops
+    const MUSIC = { src: 'audio/music.mp3', volume: 0.3, blend: 3 };   // blend: seconds of overlap when it loops
     // name: [volume, built-in tone as [frequency, start, length] notes]
     const EFFECTS = {
         tap: [0.35, [[620, 0, 0.06]]],
