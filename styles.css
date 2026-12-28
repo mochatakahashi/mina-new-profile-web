@@ -428,6 +428,7 @@ html.fx-tier-low .fx-bg-clouds > span:nth-child(3) { display: none; }
 }
 
 .logo {
+  position: relative;
   margin-right: auto;
   font: 700 1.25rem/1 var(--font-display);
   letter-spacing: .04em;
@@ -438,6 +439,7 @@ html.fx-tier-low .fx-bg-clouds > span:nth-child(3) { display: none; }
   color: transparent;
   text-decoration: none;          /* the logo links home */
 }
+.logo::before { content: ''; position: absolute; inset: -14px -10px; }   /* easier to tap */
 
 .nav-menu {
   display: flex;

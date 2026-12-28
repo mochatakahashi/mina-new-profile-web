@@ -7,9 +7,11 @@
 .story {
     position: relative;
     z-index: var(--z-content);
+    padding-top: clamp(3rem, 2rem + 3vw, 5rem);
     --draw: 1;
     --glow: 1;
 }
+.story-title { max-width: calc(100% - 2 * var(--container-pad)); margin-bottom: 0; }
 .story-stage {
     position: relative;
     display: grid;
