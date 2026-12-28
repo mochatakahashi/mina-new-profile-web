@@ -3,14 +3,15 @@
    One script builds it into each [data-contact-form], so there is only one copy to edit.
    Without JavaScript the email link in the same card still works.
 
-   TO RECEIVE MESSAGES: paste your Web3Forms access key below. It is made to be public
-   (it can only send mail to the address it was created for), so it is fine in this file.
-   While it is empty, the form opens the visitor's email app with the message filled in.
+   Messages arrive by email through Web3Forms. No key is written here: api/form-key.js
+   gives it out from the WEB3FORMS_KEY setting in Vercel.
+   Without that setting (or when opened on a computer), the form opens the visitor's email app
+   with the message filled in.
    ========================================================================= */
 (function () {
     'use strict';
 
-    const ACCESS_KEY = '';
+    const KEY_URL = '/api/form-key';
     const ENDPOINT = 'https://api.web3forms.com/submit';
     const INBOX = 'rodminaibe45@gmail.com';
 
@@ -55,6 +56,22 @@
     const mounts = document.querySelectorAll('[data-contact-form]');
     if (!mounts.length) return;
     const emit = (name, detail) => { if (window.FX) window.FX.emit(name, detail); };
+
+    function request(url, options) {
+        const abort = new AbortController();
+        const timer = setTimeout(() => abort.abort(), TIMEOUT);
+        return fetch(url, { ...options, signal: abort.signal }).finally(() => clearTimeout(timer));
+    }
+
+    /* Asked for once, when someone starts using a form; tried again on Send if the connection failed */
+    let keyRequest = null;
+    function getKey() {
+        if (!keyRequest) {
+            keyRequest = request(KEY_URL).then(res => res.ok ? res.json() : {}).then(data => data.key || '')
+                .catch(() => { keyRequest = null; return ''; });
+        }
+        return keyRequest;
+    }
 
     /* ---------- Small DOM helpers (text only: visitor input is never parsed as HTML) ---------- */
     function el(tag, props, ...children) {
@@ -106,9 +123,11 @@
         const buttonText = el('span', { text: 'Send message' });
         const button = el('button', { type: 'submit', class: 'btn btn-primary form-send' }, buttonText, icon('fa-paper-plane'));
         const status = el('p', { class: 'form-status', role: 'status' });
-        const privacy = el('p', { class: 'form-privacy', text: ACCESS_KEY
-            ? 'Your message goes to my inbox through Web3Forms. I only use your details to reply.'
-            : 'This opens your email app with the message ready to send.' });
+        const privacy = el('p', { class: 'form-privacy', text: 'Your message goes to my inbox. I only use your details to reply.' });
+        const prepare = () => getKey().then(key => {
+            privacy.textContent = key ? 'Your message goes to my inbox through Web3Forms. I only use your details to reply.'
+                : 'This opens your email app with the message ready to send.';
+        });
 
         form.append(picker, el('div', { class: 'form-grid' }, name, email, extras, message), trap,
             el('div', { class: 'form-actions' }, button, privacy), status);
@@ -161,27 +180,25 @@
             return `mailto:${INBOX}?subject=${encodeURIComponent(subjectFor(v))}&body=${encodeURIComponent(`${v.Message}\n\n${body}`)}`;
         };
 
-        async function send() {
+        async function send(key) {
             const v = values();
             const { Name, Email, Message, ...details } = v;
-            const abort = new AbortController();
-            const timer = setTimeout(() => abort.abort(), TIMEOUT);
             try {
-                const res = await fetch(ENDPOINT, {
+                const res = await request(ENDPOINT, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify({ access_key: ACCESS_KEY, subject: subjectFor(v), from_name: Name, name: Name, email: Email,
-                        topic: topic.label, ...details, message: Message, botcheck: trap.checked }),
-                    signal: abort.signal
+                    body: JSON.stringify({ access_key: key, subject: subjectFor(v), from_name: Name, name: Name, email: Email,
+                        topic: topic.label, ...details, message: Message, botcheck: trap.checked || undefined })   // like a normal form: sent only when ticked
                 });
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.success) return '';
                 return res.status === 429 ? 'Too many messages right now. Please try again in a few minutes.' : 'Something went wrong and your message wasn’t sent.';
             } catch (err) {
                 return navigator.onLine === false ? 'You look offline, so your message wasn’t sent.' : 'I couldn’t reach the mail service, so your message wasn’t sent.';
-            } finally { clearTimeout(timer); }
+            }
         }
 
+        form.addEventListener('focusin', prepare, { once: true });
         form.addEventListener('change', (e) => { if (e.target.name === 'topic') { setTopic(e.target.value); say(''); } });
         // Clear an error as soon as it is fixed; never nag while someone is still typing
         form.addEventListener('input', (e) => {
@@ -197,20 +214,21 @@
             const firstBad = wraps.find(w => w.querySelector('.form-error').textContent);
             if (firstBad) { control(firstBad).focus(); say('Please check the highlighted field.', true); return; }
 
-            if (!ACCESS_KEY) {
-                location.href = mailto();
-                say(`Your email app should open with the message ready. If it doesn’t, write to ${INBOX}.`);
-                return;
-            }
-
             button.disabled = true;
             form.setAttribute('aria-busy', 'true');
             buttonText.textContent = 'Sending…';
             say('');
-            const failed = await send();
+            const key = await getKey();
+            const failed = key ? await send(key) : '';
             button.disabled = false;
             form.removeAttribute('aria-busy');
             buttonText.textContent = 'Send message';
+
+            if (!key) {
+                location.href = mailto();
+                say(`Your email app should open with the message ready. If it doesn’t, write to ${INBOX}.`);
+                return;
+            }
 
             if (failed) {
                 // Nothing typed is lost, and there is another way through
