@@ -1,10 +1,11 @@
 /* =========================================================================
-   sound.js — optional sound effects and relaxing hotel lobby jazz.
-   Always starts silent: nothing is downloaded or played until the visitor presses the
-   speaker button. The choice is remembered on their device.
+   sound.js — relaxing hotel lobby jazz and sound effects.
+   The music starts when the site opens. Many browsers only allow sound after the first tap,
+   click or key press on a page; there it starts with that one, wherever it is. The speaker
+   button turns everything off, and that choice is remembered on the visitor's device.
    The files live in /audio. The effects were made once with ElevenLabs (tools/make-sounds.mjs),
    so visits never call ElevenLabs and no key is on the site. The music is an original tune
-   whose last bar (3 seconds) only rings out, under the first bar. If an effect file is missing,
+   whose last bar only rings out, so it repeats on the beat. If an effect file is missing,
    a simple built-in tone plays instead; if the music is missing, there is just no music.
    ========================================================================= */
 (function () {
@@ -15,7 +16,7 @@
     const themeToggle = document.getElementById('theme-toggle');
     if (!FX || !AudioCtx || !themeToggle) return;
 
-    const MUSIC = { src: 'audio/music.mp3', volume: 0.3, blend: 3 };   // blend: seconds of overlap when it loops
+    const MUSIC = { src: 'audio/music.mp3', volume: 0.3 };
     // name: [volume, built-in tone as [frequency, start, length] notes]
     const EFFECTS = {
         tap: [0.35, [[620, 0, 0.06]]],
@@ -26,10 +27,12 @@
         sent: [0.5, [[523, 0, 0.18], [784, 0.12, 0.18], [1047, 0.24, 0.5]]],
         cloud: [0.45, [[392, 0, 0.7], [587, 0.12, 0.7], [880, 0.26, 1]]]
     };
-    const KEY = 'sound';
+    const KEY = 'sound-choice';
     const SPOT = 'sound-music-at';   // where the music was, so it carries on from page to page
 
-    let on = false, ctx = null, lastEffect = 0;
+    let on = false;                  // the visitor's choice
+    let playing = false;             // sound has really started on this page (this is what the button shows)
+    let ctx = null, lastEffect = 0;
     const buffers = {};              // name -> AudioBuffer, or null when there is no file
 
     const store = (s, k, v) => { try { if (v === undefined) return s().getItem(k); s().setItem(k, v); } catch (e) { return null; } };
@@ -42,10 +45,10 @@
     button.innerHTML = '<i class="fas fa-volume-xmark" aria-hidden="true"></i>';
     themeToggle.before(button);
     const paint = () => {
-        button.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
-        button.title = on ? 'Sound is on' : 'Sound is off';
-        button.firstChild.className = 'fas ' + (on ? 'fa-volume-high' : 'fa-volume-xmark');
-        button.classList.toggle('is-on', on);
+        button.setAttribute('aria-label', playing ? 'Turn sound off' : 'Turn sound on');
+        button.title = playing ? 'Sound is on' : 'Sound is off';
+        button.firstChild.className = 'fas ' + (playing ? 'fa-volume-high' : 'fa-volume-xmark');
+        button.classList.toggle('is-on', playing);
     };
 
     /* ---------- Effects ---------- */
@@ -88,68 +91,87 @@
         });
     }
 
-    /* ---------- Music: two players that overlap at the loop point, so there is no gap ---------- */
+    /* ---------- Music: fades in and out, repeats by itself ---------- */
     const music = {
-        players: [], current: 0, timer: 0, failed: false,
-        start() {
-            if (this.failed) return;
-            if (!this.players.length) {
-                this.players = [0, 1].map(() => {
-                    const a = new Audio();
-                    a.preload = 'auto';
-                    a.volume = 0;
-                    a.addEventListener('error', () => { this.failed = true; clearInterval(this.timer); });
-                    a.src = MUSIC.src;
-                    return a;
-                });
-                const spot = parseFloat(store(session, SPOT)) || 0, first = this.players[0];
-                if (spot) first.addEventListener('loadedmetadata', () => { if (spot < first.duration - MUSIC.blend) first.currentTime = spot; }, { once: true });
+        audio: null, level: 0, timer: 0, failed: false,
+        setVolume(v) { this.audio.volume = v; },
+        load() {
+            const audio = this.audio = new Audio();
+            audio.preload = 'auto';
+            audio.loop = true;
+            audio.volume = 0;
+            if (audio.volume !== 0) {    // iPhones and iPads ignore volume, so there it goes through a mixer
+                const mixer = context().createGain();
+                mixer.gain.value = 0;
+                ctx.createMediaElementSource(audio).connect(mixer).connect(ctx.destination);
+                this.setVolume = (v) => { mixer.gain.value = v; };
             }
-            this.players[this.current].play().catch(() => {});
-            clearInterval(this.timer);
-            this.timer = setInterval(() => this.tick(), 100);
+            audio.addEventListener('error', () => { this.failed = true; clearInterval(this.timer); });
+            const spot = parseFloat(store(session, SPOT)) || 0;
+            if (spot) audio.addEventListener('loadedmetadata', () => { if (spot < audio.duration) audio.currentTime = spot; }, { once: true });
+            audio.src = MUSIC.src;
+        },
+        /* Answers false only when the browser wants a tap or key press first */
+        start() {
+            if (this.failed) return Promise.resolve(true);
+            if (!this.audio) this.load();
+            return this.audio.play().then(() => {
+                clearInterval(this.timer);
+                this.timer = setInterval(() => this.tick(), 100);
+                return true;
+            }, err => err.name !== 'NotAllowedError');
         },
         tick() {
-            const now = this.players[this.current], other = this.players[1 - this.current];
-            const goal = on && !document.hidden ? MUSIC.volume : 0;
-            const ease = (a, to, step) => { a.volume = Math.max(0, Math.min(1, a.volume + Math.max(-step, Math.min(step, to - a.volume)))); };
-            ease(now, goal, MUSIC.volume / 12);
-            ease(other, 0, MUSIC.volume / (MUSIC.blend * 10));
-            if (!other.paused && other.volume === 0) other.pause();
-            if (goal && now.duration && now.duration - now.currentTime < MUSIC.blend && other.paused) {
-                other.currentTime = 0;
-                other.play().catch(() => {});
-                this.current = 1 - this.current;
-            }
-            if (!goal && now.volume === 0) { this.players.forEach(p => p.pause()); clearInterval(this.timer); }
+            const goal = on && !document.hidden ? MUSIC.volume : 0, step = MUSIC.volume / 12;
+            this.level = Math.abs(goal - this.level) <= step ? goal : this.level + Math.sign(goal - this.level) * step;
+            this.setVolume(this.level);
+            if (!goal && !this.level) { this.audio.pause(); clearInterval(this.timer); }
         },
-        remember() { const p = this.players[this.current]; if (p && p.currentTime) store(session, SPOT, p.currentTime.toFixed(1)); }
+        remember() { if (this.audio && this.audio.currentTime) store(session, SPOT, this.audio.currentTime.toFixed(1)); }
     };
 
     /* ---------- On and off ---------- */
-    function wake() {
+    function context() {
         if (!ctx) ctx = new AudioCtx();
+        return ctx;
+    }
+    function wake() {
+        context();
         loadEffects();
         return ctx.state === 'running' ? Promise.resolve() : ctx.resume();
     }
     function setOn(next) {
-        on = next;
+        on = playing = next;
         store(local, KEY, on ? 'on' : 'off');
+        stopWaiting();
         paint();
         if (on) { wake().then(() => play('open')).catch(() => {}); music.start(); }
     }
-    button.addEventListener('click', () => setOn(!on));
+    button.addEventListener('click', () => setOn(!playing));
 
-    // Coming back with sound left on: browsers want one tap or key press before a page may make sound
-    if (store(local, KEY) === 'on') {
-        on = true;
-        const begin = (e) => {
-            ['pointerup', 'keydown'].forEach(t => removeEventListener(t, begin, true));
-            if (!on || (e && button.contains(e.target))) return;   // that press is the off switch
+    // Sound is on unless the visitor turned it off, or asked their browser to save data. It starts
+    // right away if the browser allows it. If not, the button shows "off" until the first tap or
+    // key press anywhere, which starts the sound.
+    const PRESSES = ['pointerup', 'keydown'];
+    function carryOn(e) {
+        if (!on || playing) return;
+        if (e && button.contains(e.target)) return;   // the button starts the sound itself
+        if (e) wake().catch(() => {});                // iPhones only allow this during the press itself
+        music.start().then(allowed => {
+            if (!allowed || !on || playing) return;
+            playing = true;
+            stopWaiting();
+            paint();
             wake().catch(() => {});
-            music.start();
-        };
-        ['pointerup', 'keydown'].forEach(t => addEventListener(t, begin, true));
+        });
+    }
+    function stopWaiting() { PRESSES.forEach(t => removeEventListener(t, carryOn, true)); }
+    const saveData = navigator.connection && navigator.connection.saveData;
+    on = store(local, KEY) ? store(local, KEY) === 'on' : !saveData;
+    if (on) {
+        PRESSES.forEach(t => addEventListener(t, carryOn, true));
+        // After the page itself has loaded, so the music never slows it down
+        if (document.readyState === 'complete') carryOn(); else addEventListener('load', () => carryOn(), { once: true });
     }
     paint();
 
@@ -165,6 +187,6 @@
     FX.on('theme', () => play('theme'));
     FX.on('form', () => play('sent'));
     FX.on('story', () => play('cloud'));
-    FX.on('visibility', ({ visible }) => { if (on && visible && music.players.length) music.start(); });
+    FX.on('visibility', ({ visible }) => { if (playing && visible) music.start(); });
     addEventListener('pagehide', () => music.remember());
 })();
