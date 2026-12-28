@@ -26,10 +26,10 @@ const EFFECTS = {
     cloud: [2.5, 'Soft twinkling stars connecting one by one into a shimmering dreamy chord, magical, gentle']
 };
 const MUSIC = {
-    seconds: 90,
-    prompt: 'Calm dreamy lo-fi ambient background music for a portfolio website with a night sky and clouds. '
-        + 'Soft warm synth pads, gentle felt piano, light airy bells, very subtle slow beat, 75 BPM, hopeful and cozy. '
-        + 'Even volume from start to end, no build-up, no drop, no vocals.'
+    seconds: 120,
+    prompt: 'Relaxing hotel lobby jazz, quiet background music for a calm evening lounge. '
+        + 'Soft jazz piano, warm upright bass, light brushed drums and a few mellow saxophone phrases, slow gentle swing, 80 BPM, smooth, elegant and cozy. '
+        + 'Even volume from start to end, no loud solos, no build-up, no big ending, no vocals.'
 };
 
 function askForKey() {
