@@ -40,11 +40,11 @@ const A11Y_NAME = `${MASCOT_NAME}, the cloud buddy`;
 
 /* ---------- Placement tables (spec §6.3) ---------- */
 /* Every page has a few of these sections (Home: home, highlights, latest); missing ones are skipped */
-const IDS = ['home', 'highlights', 'latest', 'about', 'tech', 'leadership', 'ambassadorship', 'side-quests',
+const IDS = ['home', 'story', 'highlights', 'latest', 'projects', 'next-project', 'about', 'tech', 'leadership', 'ambassadorship', 'side-quests',
   'articles', 'certificates', 'hobbies', 'gallery', 'contact', 'footer'];
-const SIDE = { home: 'right', highlights: 'left', latest: 'right', about: 'left', tech: 'right', leadership: 'left', ambassadorship: 'right', 'side-quests': 'left',
+const SIDE = { home: 'right', story: 'right', projects: 'left', 'next-project': 'right', highlights: 'left', latest: 'right', about: 'left', tech: 'right', leadership: 'left', ambassadorship: 'right', 'side-quests': 'left',
   articles: 'right', certificates: 'left', hobbies: 'right', gallery: 'left', contact: 'right', footer: 'left' };
-const STATION_Y = { home: .30, highlights: .35, latest: .35, about: .30, tech: .45, leadership: .40, ambassadorship: .35, 'side-quests': .55, articles: .30,
+const STATION_Y = { home: .30, story: .62, projects: .35, 'next-project': .40, highlights: .22, latest: .35, about: .30, tech: .45, leadership: .40, ambassadorship: .35, 'side-quests': .55, articles: .30,
   certificates: .35, hobbies: .50, gallery: .30, contact: .40, footer: .40 };
 const SCALES_HOME = [1.3, 1, .8];
 const SCALES = [1, .8, .64];
@@ -56,6 +56,9 @@ const IDLE_T = { mode: 'idle', side: 'right', lean: 0 };
    d = desktop, s = short (<= 768px; also the touch "tap" wording when tap: true) */
 const LINES = {
   home: { d: `Hi! I'm ${MASCOT_NAME}, Rodmina's cloud buddy. Welcome aboard!` },
+  story: { d: 'Watch the stars. They know where this is going!' },
+  projects: { d: 'Meet LearnWithCapy: my favorite capybara study buddy!' },
+  'next-project': { d: 'Got a problem tech could solve? Tell us!' },
   highlights: { d: 'The short version! Each card opens its own page.' },
   latest: { d: 'Fresh articles! The rest are on the Articles page.' },
   about: { d: "Rodmina's goal? Becoming a skilled solutions architect." },
@@ -73,6 +76,7 @@ const LINES = {
   focus: { d: 'Press Enter to chat with the AI assistant.' },
   'gallery-year-1': { d: 'Year 1 · Campus: APC Microsoft Community, JISSA and JPCS.' },
   'gallery-2026': { d: '2026 · Beyond Campus: community days, hackathons and tech events.', s: '2026: community days, hackathons and tech events.' },
+  'form-sent': { d: 'Message on its way. Thank you for saying hi!' },
   'theme-light': { d: 'Good morning! Dawn mode on.' },
   'theme-dark': { d: 'Back to the stars.' },
 };
@@ -1259,6 +1263,7 @@ async function start(FX) {
       st.peekOut = st.dockOut = false;
       return;
     }
+    if (isTyping(doc.activeElement)) return;                 /* never talk over someone filling in the form */
     if (now < B.lastAt + 6000 || (!B.evt && now < B.readyAt)) return;
     if (T.mode === 'dock') {
       if (now - st.lastScrollAt < 600) return;
@@ -1475,10 +1480,12 @@ async function start(FX) {
   el.addEventListener('focusin', () => { st.selfFocus = true; kick(); });
   el.addEventListener('focusout', e => { if (!el.contains(e.relatedTarget)) { st.selfFocus = false; kick(); } });
 
+  function isTyping(node) { return !!node && !!node.matches && node.matches('.contact-form input:not([type="radio"]), .contact-form textarea, .contact-form select'); }
   function onFocusIn(e) {                                    /* focus rule: move away from the focused element */
     st.lastInputAt = performance.now();
     const t = e.target;
     if (!t || t === doc.body || t === root || el.contains(t) || !t.getBoundingClientRect || st.mode === 'chat' || st.mode === 'away') return;
+    if (isTyping(t)) hideBubble();
     const r = t.getBoundingClientRect(), size = L.base * st.s;
     const hit = r.right > st.x - 8 && r.left < st.x + size + 8 && r.bottom > st.y - 8 && r.top < st.y + size + 8;
     if (hit) {
@@ -1526,6 +1533,7 @@ async function start(FX) {
       kick();
     }),
     FX.on('gallery', d => { if (d.panelId && LINES[d.panelId]) queueEvent(d.panelId); }),
+    FX.on('form', d => { if (d.sent) queueEvent('form-sent'); }),
     FX.on('layout', () => { measure(); applySize(); kick(); }),
     FX.on('visibility', d => { st.visible = d.visible !== false; if (st.visible) kick(); }),
     FX.on('motion', () => setReduced(!FX.motion)),

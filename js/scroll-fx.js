@@ -200,7 +200,7 @@
             hovered = card;
             rect = card.getBoundingClientRect();
             rectScrollY = window.scrollY;
-            const tiltable = tiltOn && !card.classList.contains('gallery-card');
+            const tiltable = tiltOn && !card.matches('.gallery-card, .has-form');   // a form should hold still while someone types
             if (!card.classList.contains('gallery-card')) card.style.setProperty('--glare', '1');
             if (tiltable && !tilting.has(card)) {
                 card.style.setProperty('--lift', '0px');
@@ -242,7 +242,10 @@
             // Pointer-driven light on the hovered card
             if (hovered && rect) {
                 const sy = window.scrollY;
-                if (sy !== rectScrollY) {   // cards move exactly with the page: shift, don't re-measure
+                if (sy !== rectScrollY && hovered.closest('.is-pan')) {   // these cards glide sideways instead
+                    rect = hovered.getBoundingClientRect();
+                    rectScrollY = sy;
+                } else if (sy !== rectScrollY) {   // cards move exactly with the page: shift, don't re-measure
                     rect = { left: rect.left, top: rect.top - (sy - rectScrollY), width: rect.width, height: rect.height };
                     rectScrollY = sy;
                 }

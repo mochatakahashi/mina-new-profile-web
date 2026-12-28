@@ -8,6 +8,8 @@
 /* ---- Native cursor: hidden only while the orb is live (chat panel and iframes keep theirs) ---- */
 html.fx-cursor-on, html.fx-cursor-on *:not(iframe) { cursor: none !important; }
 html.fx-cursor-on #ai-chat-panel, html.fx-cursor-on #ai-chat-panel * { cursor: auto !important; }
+html.fx-cursor-on :is(input:not([type="radio"]), textarea) { cursor: text !important; }
+html.fx-cursor-on select { cursor: pointer !important; }
 html.fx-cursor-on #ai-chat-panel :is(button, a, [role="button"]),
 html.fx-cursor-on #ai-chat-panel :is(button, a, [role="button"]) * { cursor: pointer !important; }
 

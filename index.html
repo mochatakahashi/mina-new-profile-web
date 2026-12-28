@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Rodmina Jhoy Ibe | Portfolio</title>
     <meta name="description" content="Rodmina Jhoy Ibe: IT student, aspiring Solutions Architect, and Lead & President of AWS Student Builder Group – Asia Pacific College.">
+    <!-- Link preview (Facebook, Messenger, LinkedIn, X). The picture is images/share-card.jpg, 1200 x 630 -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rodmina Jhoy Ibe">
+    <meta property="og:title" content="Rodmina Jhoy Ibe | Portfolio">
+    <meta property="og:description" content="Rodmina Jhoy Ibe: IT student, aspiring Solutions Architect, and Lead & President of AWS Student Builder Group – Asia Pacific College.">
+    <meta property="og:url" content="https://www.rodminaibe.com/">
+    <meta property="og:image" content="https://www.rodminaibe.com/images/share-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Rodmina Jhoy Ibe: IT student, aspiring Solutions Architect, ambassador">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0b0820">
     <link rel="icon" type="image/jpeg" href="images/my-photo.jpg">
@@ -184,6 +195,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="css/scroll-fx.css">
+    <link rel="stylesheet" href="css/scroll-scenes.css">
+    <link rel="stylesheet" href="css/contact-form.css">
     <link rel="stylesheet" href="css/hero3d.css">
     <link rel="stylesheet" href="css/mascot.css">
     <link rel="stylesheet" href="css/cursor.css">
@@ -213,6 +226,7 @@
                 <li><a href="./" class="nav-link active" aria-current="page"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
                 <li><a href="about.html" class="nav-link"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
                 <li><a href="experience.html" class="nav-link"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Experience</span></a></li>
+                <li><a href="projects.html" class="nav-link"><i class="fas fa-diagram-project" aria-hidden="true"></i><span>Projects</span></a></li>
                 <li><a href="articles.html" class="nav-link"><i class="fas fa-pen-nib" aria-hidden="true"></i><span>Articles</span></a></li>
                 <li><a href="gallery.html" class="nav-link"><i class="fas fa-images" aria-hidden="true"></i><span>Gallery</span></a></li>
                 <li><a href="#contact" class="nav-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
@@ -258,8 +272,48 @@
         </div>
     </section>
 
-    <!-- Highlights: a short tour; each card leads to its own page -->
-    <section id="highlights" class="section" data-fx-mood="violet">
+    <!-- Story: pinned while the stars connect into a cloud and the lines light up (js/scroll-scenes.js) -->
+    <section id="story" class="story" data-fx-mood="magenta" aria-labelledby="story-title">
+        <h2 class="visually-hidden" id="story-title">My story so far</h2>
+        <div class="story-stage">
+            <svg class="story-sky" viewBox="90 30 624 400" aria-hidden="true" focusable="false">
+                <defs>
+                    <radialGradient id="story-glow" cx="50%" cy="62%" r="62%">
+                        <stop class="story-glow-a" offset="0" stop-opacity=".34"/>
+                        <stop class="story-glow-b" offset="1" stop-opacity=".07"/>
+                    </radialGradient>
+                    <radialGradient id="story-halo"><stop class="story-halo-c" offset="0"/><stop class="story-halo-c" offset="1" stop-opacity="0"/></radialGradient>
+                </defs>
+                <path class="story-fill" d="M200 386 L126 356 L104 290 L140 228 L212 212 L234 138 L304 82 L394 72 L466 114 L490 178 L560 158 L632 188 L664 256 L650 334 L592 386 L396 392 Z"/>
+                <path class="story-line-path" pathLength="1" d="M200 386 L126 356 L104 290 L140 228 L212 212 L234 138 L304 82 L394 72 L466 114 L490 178 L560 158 L632 188 L664 256 L650 334 L592 386 L396 392 Z"/>
+                    <g class="story-star" style="--at:0.000"><circle class="halo" cx="200" cy="386" r="22"/><circle class="core" cx="200" cy="386" r="4.5"/></g>
+                    <g class="story-star" style="--at:0.054"><circle class="halo" cx="126" cy="356" r="16"/><circle class="core" cx="126" cy="356" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.101"><circle class="halo" cx="104" cy="290" r="16"/><circle class="core" cx="104" cy="290" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.149"><circle class="halo" cx="140" cy="228" r="22"/><circle class="core" cx="140" cy="228" r="4.5"/></g>
+                    <g class="story-star" style="--at:0.199"><circle class="halo" cx="212" cy="212" r="16"/><circle class="core" cx="212" cy="212" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.252"><circle class="halo" cx="234" cy="138" r="16"/><circle class="core" cx="234" cy="138" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.312"><circle class="halo" cx="304" cy="82" r="22"/><circle class="core" cx="304" cy="82" r="4.5"/></g>
+                    <g class="story-star" style="--at:0.373"><circle class="halo" cx="394" cy="72" r="16"/><circle class="core" cx="394" cy="72" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.430"><circle class="halo" cx="466" cy="114" r="16"/><circle class="core" cx="466" cy="114" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.476"><circle class="halo" cx="490" cy="178" r="22"/><circle class="core" cx="490" cy="178" r="4.5"/></g>
+                    <g class="story-star" style="--at:0.525"><circle class="halo" cx="560" cy="158" r="16"/><circle class="core" cx="560" cy="158" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.578"><circle class="halo" cx="632" cy="188" r="16"/><circle class="core" cx="632" cy="188" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.629"><circle class="halo" cx="664" cy="256" r="22"/><circle class="core" cx="664" cy="256" r="4.5"/></g>
+                    <g class="story-star" style="--at:0.682"><circle class="halo" cx="650" cy="334" r="16"/><circle class="core" cx="650" cy="334" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.735"><circle class="halo" cx="592" cy="386" r="16"/><circle class="core" cx="592" cy="386" r="3.2"/></g>
+                    <g class="story-star" style="--at:0.867"><circle class="halo" cx="396" cy="392" r="22"/><circle class="core" cx="396" cy="392" r="4.5"/></g>
+            </svg>
+            <div class="story-lines">
+                <p class="story-line">It started with <em>showing up</em>: campus orgs, meetups and my first hackathon.</p>
+                <p class="story-line">Then I founded a cloud club. Today it's <em>70 members strong</em>.</p>
+                <p class="story-line">Next stop: <em>Solutions Architect</em>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights: a short tour; each card leads to its own page. On wide screens the cards glide sideways (data-pan) -->
+    <section id="highlights" class="section" data-fx-mood="violet" data-pan>
+        <div class="pan-stage">
         <div class="container">
             <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">01</span>Right now</p>
             <h2 class="section-title">Highlights</h2>
@@ -291,6 +345,15 @@
                         <i class="fas fa-arrow-right"></i> See the side quests
                     </a>
                 </div>
+                <div class="bento-card large">
+                    <div class="card-icon"><i class="fas fa-diagram-project"></i></div>
+                    <p class="highlight-kicker">Project</p>
+                    <h3>LearnWithCapy</h3>
+                    <p>A gamified study app with a capybara for company: quizzes, mini games, a planner and tools for teachers. I managed the project and led the UI/UX design.</p>
+                    <a href="projects.html" class="card-link">
+                        <i class="fas fa-arrow-right"></i> See the project
+                    </a>
+                </div>
                 <div class="bento-card">
                     <div class="card-icon"><i class="fas fa-medal"></i></div>
                     <p class="highlight-kicker">Ambassadorship</p>
@@ -300,7 +363,7 @@
                         <i class="fas fa-arrow-right"></i> See ambassadorship
                     </a>
                 </div>
-                <div class="bento-card">
+                <div class="bento-card large">
                     <div class="card-icon"><i class="fas fa-images"></i></div>
                     <p class="highlight-kicker">Gallery</p>
                     <h3>Campus and beyond</h3>
@@ -310,6 +373,7 @@
                     </a>
                 </div>
             </div>
+        </div>
         </div>
     </section>
 
@@ -354,10 +418,13 @@
                     <div class="card-icon"><i class="fas fa-envelope"></i></div>
                     <h3>Get In Touch</h3>
                     <p>I'm always open to discussing new opportunities, collaborations, or just having a chat about technology!</p>
+                    <div data-contact-form></div>
+                    <p class="contact-email-row">
                     <a href="mailto:rodminaibe45@gmail.com" class="contact-email">
                         <i class="fas fa-paper-plane"></i>
                         rodminaibe45@gmail.com
                     </a>
+                    </p>
                 </div>
                 <div class="bento-card social-card">
                     <h3>Social Links</h3>
@@ -419,7 +486,10 @@
     </div>
 
     <script src="script.js" defer></script>
+    <script src="js/contact-form.js" defer></script>
+    <script src="js/scroll-scenes.js" defer></script>
     <script src="js/scroll-fx.js" defer></script>
+    <script src="js/sound.js" defer></script>
     <script src="js/cursor.js" defer></script>
     <script type="module" src="js/hero3d.js"></script>
     <script type="module" src="js/mascot.js"></script>

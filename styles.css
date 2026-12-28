@@ -478,7 +478,7 @@ html.fx-motion .nav-scrim:not([hidden]) { animation: th-fade-in 220ms var(--ease
   .nav-menu.has-indicator .nav-link.active { background: transparent; }
 }
 
-/* Compact tier: 768–959px (tablets): the six page links fit with slightly tighter spacing */
+/* Compact tier: 768–959px (tablets): the seven page links fit with slightly tighter spacing */
 @media (768px <= width < 960px) {
   .logo { font-size: 1.1rem; }
   .nav-menu { gap: 0; }
@@ -507,6 +507,9 @@ html.fx-motion .nav-scrim:not([hidden]) { animation: th-fade-in 220ms var(--ease
 }
 .theme-toggle:hover i { transform: rotate(25deg); }
 [data-theme="light"] .theme-toggle { background: rgba(255,255,255,.6); }
+/* Speaker button (added by js/sound.js) */
+.sound-toggle:hover i { transform: scale(1.12); }
+.sound-toggle.is-on { border-color: var(--glass-border-hover); color: var(--accent-2); }
 
 /* Hamburger */
 .hamburger {
@@ -617,6 +620,7 @@ html.fx-motion .nav-scrim:not([hidden]) { animation: th-fade-in 220ms var(--ease
   .nav-menu li:nth-child(4)  { --i: 3; }
   .nav-menu li:nth-child(5)  { --i: 4; }
   .nav-menu li:nth-child(6)  { --i: 5; }
+  .nav-menu li:nth-child(7)  { --i: 6; }
 
   html.fx-motion .nav-menu.active li {
     animation: th-drawer-item 320ms var(--ease-out) backwards;

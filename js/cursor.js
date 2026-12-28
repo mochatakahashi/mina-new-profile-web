@@ -17,7 +17,7 @@
 
   /* ---- Selectors (state priority: hidden > magnet > view > link > card > text > default) ---- */
   const MAGNET_SELECTOR = '.btn, .expand-button, .theme-toggle, .hamburger, .gallery-tab, .contact-email, .ai-chat-btn, .ai-close-btn, .modal-close, .photo-viewer-close, .photo-viewer-nav, [data-magnetic]';
-  const SEL_HIDDEN = 'iframe, #ai-chat-panel, [data-cursor="none"]';
+  const SEL_HIDDEN = 'iframe, #ai-chat-panel, input:not([type="radio"]), textarea, select, [data-cursor="none"]';   // form fields use the normal text cursor
   const SEL_SELF_MOVING = '.mascot-hit';                     // Mochi moves itself: link state only
   const SEL_VIEW = '.gallery-card, .side-quest-photo-btn, [data-cursor="view"]';
   const SEL_LINK = 'a, button, [role="button"], [role="tab"], label, .mascot-hit, [data-cursor="link"]';
