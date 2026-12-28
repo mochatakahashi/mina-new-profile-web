@@ -58,6 +58,7 @@ const LINES = {
   home: { d: `Hi! I'm ${MASCOT_NAME}, Rodmina's cloud buddy. Welcome aboard!` },
   story: { d: 'Watch the stars. They know where this is going!' },
   projects: { d: 'Meet LearnWithCapy: my favorite capybara study buddy!' },
+  'event-tracker': { d: 'One scan and you are checked in. It runs on AWS clouds!' },
   'next-project': { d: 'Got a problem tech could solve? Tell us!' },
   highlights: { d: 'The short version! Each card opens its own page.' },
   latest: { d: 'Fresh articles! The rest are on the Articles page.' },

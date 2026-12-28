@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Projects | Rodmina Jhoy Ibe</title>
-    <meta name="description" content="Projects by Rodmina Jhoy Ibe, including LearnWithCapy, a gamified study app for students and teachers.">
+    <meta name="description" content="Projects by Rodmina Jhoy Ibe, including LearnWithCapy, a gamified study app, and an event tracker on AWS for a student community.">
     <!-- Link preview (Facebook, Messenger, LinkedIn, X). The picture is images/share-card.jpg, 1200 x 630 -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Rodmina Jhoy Ibe">
     <meta property="og:title" content="Projects | Rodmina Jhoy Ibe">
-    <meta property="og:description" content="Projects by Rodmina Jhoy Ibe, including LearnWithCapy, a gamified study app for students and teachers.">
+    <meta property="og:description" content="Projects by Rodmina Jhoy Ibe, including LearnWithCapy, a gamified study app, and an event tracker on AWS for a student community.">
     <meta property="og:url" content="https://www.rodminaibe.com/projects.html">
     <meta property="og:image" content="https://www.rodminaibe.com/images/share-card.jpg">
     <meta property="og:image:width" content="1200">
@@ -245,7 +245,7 @@
     <!-- LearnWithCapy -->
     <section id="projects" class="section" data-fx-mood="aurora">
         <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">01</span>Featured project</p>
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">01</span>Featured project · 2023</p>
             <h2 class="section-title">LearnWithCapy</h2>
             <div class="bento-grid project-intro">
                 <div class="bento-card large">
@@ -314,6 +314,65 @@
                         <h3>A built-in feedback loop</h3>
                         <p>Star ratings and comments collect bug reports and feature requests for the next version.</p>
                     </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AWS SBG-APC Event Tracker -->
+    <section id="event-tracker" class="section" data-fx-mood="violet">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">02</span>Cloud project · 2026</p>
+            <h2 class="section-title">Event Tracker</h2>
+            <div class="bento-grid project-intro">
+                <div class="bento-card large">
+                    <div class="card-icon"><i class="fas fa-qrcode"></i></div>
+                    <h3>One pass for every event</h3>
+                    <p>I built this for AWS Student Builder Group – APC. Members register and get their own QR pass, check in with one scan, collect session stamps and receive a certificate. Officers approve sign-ups, manage waitlists and share out tasks in the same app.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">AWS Lambda</span>
+                        <span class="tech-tag">Amazon DynamoDB</span>
+                        <span class="tech-tag">Amazon S3</span>
+                        <span class="tech-tag">Amazon CloudFront</span>
+                        <span class="tech-tag">Amazon SES</span>
+                        <span class="tech-tag">AWS CloudFormation</span>
+                    </div>
+                    <a href="https://www.apcsbg.org/" target="_blank" rel="noopener" class="card-link">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Open the app
+                    </a>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-user-gear"></i></div>
+                    <h3>My role</h3>
+                    <p class="side-quest-role">Builder &amp; Student Builder Group Lead</p>
+                    <ul class="project-role-list">
+                        <li>Built the app and its setup on AWS</li>
+                        <li>Managed the event day it was put to the test</li>
+                        <li>Wrote about what went wrong and how I fixed it</li>
+                    </ul>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <h3>A busy first day</h3>
+                    <p>Hundreds of people used it to check in and collect stamps at Tech Barangay on November 14.</p>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+                    <h3>Back online the same day</h3>
+                    <p>The day after, its first host paused the app for passing the free plan's limit. I moved it to AWS, and it was live again that evening.</p>
+                    <a href="https://tutorialsdojo.ai/blogs/building-student-org-event-tracker-aws" target="_blank" rel="noopener" class="card-link">
+                        <i class="fas fa-book-open"></i> Read the story
+                    </a>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3>Far fewer database reads</h3>
+                    <p>Every refresh was reading the whole table. With two new indexes, the main screens read only what they need.</p>
+                    <a href="https://builder.aws.com/content/3MWyOAH0iw9zek1JuShzDHnC3Hu/what-our-student-event-taught-me-about-dynamodb-reads" target="_blank" rel="noopener" class="card-link">
+                        <i class="fas fa-book-open"></i> Read about the fix
+                    </a>
                 </div>
             </div>
         </div>
