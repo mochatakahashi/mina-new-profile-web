@@ -2201,11 +2201,6 @@ html.fx-motion .ai-chat-btn::after { animation: th-ping 1.4s var(--ease-out) 4s 
   pointer-events: none;
   transition-delay: 0s, 0s, 300ms;
 }
-.ai-chat-panel iframe {
-  display: block;
-  flex: 1 1 auto;
-  min-height: 0;
-}
 
 .ai-chat-header {
   flex-shrink: 0;

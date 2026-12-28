@@ -72,8 +72,8 @@ const LINES = {
   gallery: { d: 'Pick a year, then click any photo to open it.', s: 'Pick a year, then tap any photo to open it.', tap: true },
   contact: { d: 'Open to opportunities, collaborations, or a tech chat. Say hi!', s: 'Open to opportunities and collaborations. Say hi!' },
   footer: { d: 'Thanks for floating by!' },
-  hover: { d: 'Click me to chat with the AI assistant.', s: 'Tap me to chat with the AI assistant.', tap: true },
-  focus: { d: 'Press Enter to chat with the AI assistant.' },
+  hover: { d: 'Click me and ask about Rodmina.', s: 'Tap me and ask about Rodmina.', tap: true },
+  focus: { d: 'Press Enter to ask me about Rodmina.' },
   'gallery-year-1': { d: 'Year 1 · Campus: APC Microsoft Community, JISSA and JPCS.' },
   'gallery-2026': { d: '2026 · Beyond Campus: community days, hackathons and tech events.', s: '2026: community days, hackathons and tech events.' },
   'form-sent': { d: 'Message on its way. Thank you for saying hi!' },
@@ -1432,7 +1432,7 @@ async function start(FX) {
   function syncChat() {
     const open = !!FX.state.chatOpen;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', `${A11Y_NAME}: ${open ? 'close' : 'open'} the AI chat assistant`);
+    btn.setAttribute('aria-label', `${A11Y_NAME}: ${open ? 'close' : 'open'} the chat`);
   }
   function act() {
     if (st.dead) return;
