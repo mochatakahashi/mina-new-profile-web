@@ -1041,6 +1041,7 @@ html.fx-motion :is(.btn-primary, .expand-button, .contact-email):hover::after {
   .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   :is(.leadership-grid, .ambassador-grid, .hobbies-grid, .contact-grid, .certificates-grid) > .bento-card { grid-column: span 1; }
+  .highlights-grid > .bento-card:last-child { grid-column: span 1; }   /* fills the last row, no empty space */
 
   .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
