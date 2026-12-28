@@ -6,12 +6,12 @@
    prepared answers below. If Mochi doesn't know, the question can go to the contact form.
 
    AI_URL is the MochiUrl from the Outputs tab in CloudFormation. It is a web address, not a
-   key, and it only answers this website. While it is empty, Mochi uses the prepared answers.
+   key, and it only answers this website. If it is empty, Mochi uses the prepared answers.
    ========================================================================= */
 (function () {
     'use strict';
 
-    const AI_URL = '';
+    const AI_URL = 'https://hkuhl3yxrir3o2mq5xugigshrq0azgjz.lambda-url.us-east-1.on.aws/';
     const TIMEOUT = 20000;
     const MAX_QUESTION = 500;      // same limit as in aws/ask-mochi.yaml
     const KEEP = 20;               // messages remembered while the visitor moves between pages
