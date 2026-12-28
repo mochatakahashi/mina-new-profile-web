@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" data-page="about">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>About | Rodmina Jhoy Ibe</title>
+    <meta name="description" content="About Rodmina Jhoy Ibe: education, goals, tech stack, certificates and hobbies.">
+    <!-- Link preview (Facebook, Messenger, LinkedIn, X). The picture is images/share-card.jpg, 1200 x 630 -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rodmina Jhoy Ibe">
+    <meta property="og:title" content="About | Rodmina Jhoy Ibe">
+    <meta property="og:description" content="About Rodmina Jhoy Ibe: education, goals, tech stack, certificates and hobbies.">
+    <meta property="og:url" content="https://www.rodminaibe.com/about.html">
+    <meta property="og:image" content="https://www.rodminaibe.com/images/share-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Rodmina Jhoy Ibe: IT student, aspiring Solutions Architect, ambassador">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0b0820">
+    <link rel="icon" type="image/jpeg" href="images/my-photo.jpg">
+
+    <!-- Import map MUST come before the boot script (boot may add a modulepreload) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+    </script>
+
+    <!-- FX boot (sync, inline): flags, tier and theme before first paint; shared scroll/pointer state -->
+    <script>
+(function () {
+  var d = document, de = d.documentElement, w = window, nav = navigator, cl = de.classList;
+  var q; try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return null; }, has: function () { return false; } }; }
+  var mq = function (s) { return !!(w.matchMedia && w.matchMedia(s).matches); };
+  var sget = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  var sset = function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} };
+
+  /* Flags: ?fx=a,b (off|lite|full|no3d|nocursor|nomascot|noreveal|novt|touch|debug); aliases ?vt=0 ?webgl=0 ?fxdebug */
+  var flags = {};
+  (q.get('fx') || '').split(',').forEach(function (s) { s = s.trim(); if (s) flags[s] = true; });
+  if (q.get('vt') === '0') flags.novt = true;
+  if (q.get('webgl') === '0') flags.no3d = true;
+  if (q.has('fxdebug')) flags.debug = true;
+
+  /* Theme: ?theme preview (not saved) > saved choice > dark for first-time visitors */
+  var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var qt = q.get('theme');
+  var theme = (qt === 'light' || qt === 'dark') ? qt : (saved === 'light' || saved === 'dark') ? saved : 'dark';
+  de.setAttribute('data-theme', theme);
+  var meta = d.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', theme === 'light' ? '#fbf7ff' : '#0b0820');
+
+  var motionParam = q.get('motion');                                   /* 'reduce' | 'full' | null */
+  var enabled = !flags.off;
+  var reduced = motionParam === 'reduce' || (motionParam !== 'full' && mq('(prefers-reduced-motion: reduce)'));
+  var fine = !flags.touch && mq('(hover: hover) and (pointer: fine)');
+  var conn = nav.connection || {}, cores = nav.hardwareConcurrency || 8, mem = nav.deviceMemory || 8;
+  var tier = !enabled ? 'off'
+    : flags.full ? 'high'
+    : (flags.lite || conn.saveData || cores <= 2 || mem <= 2 || (!fine && w.innerWidth < 768)) ? 'low'
+    : (!fine || cores <= 4 || mem <= 4 || w.innerWidth < 1024) ? 'mid'
+    : 'high';
+  var gl = null;
+
+  var FX = w.FX = {
+    v: 2, flags: flags, enabled: enabled, reducedMotion: reduced, motion: enabled && !reduced,
+    finePointer: fine, isTouch: !fine, tier: tier, lowPower: tier === 'low' || tier === 'off',
+    dprCap: { high: 1.75, mid: 1.5, low: 1.25, off: 1 }[tier], debug: !!flags.debug,
+    params: { fx: q.get('fx'), motion: motionParam, theme: qt },
+    bp: { xs: 360, sm: 480, md: 640, tablet: 768, lg: 1024, nav: 768, xl: 1200, xxl: 1440 },
+    state: { section: 'home', theme: theme, overlay: null, overlayId: null, chatOpen: false, introDone: false },
+    pointer: { x: w.innerWidth / 2, y: w.innerHeight / 2, nx: 0, ny: 0, type: 'mouse', moved: false, t: 0, tapX: -1, tapY: -1 },
+    scroll: { y: w.scrollY || 0, p: 0, vy: 0, dir: 1, scrolling: false, max: 1 },
+    ready: {},
+    hasWebGL: function () {
+      if (gl === null) {
+        try { var c = d.createElement('canvas'); var ctx = c.getContext('webgl2') || c.getContext('webgl'); gl = !!ctx;
+              var ext = ctx && ctx.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); }
+        catch (e) { gl = false; }
+      }
+      return gl;
+    },
+    allow3D: function () { return enabled && !flags.no3d && !conn.saveData && !(nav.deviceMemory && nav.deviceMemory <= 2) && FX.hasWebGL(); },
+    on: function (name, fn) {                                          /* fn(detail, event); returns an unsubscribe fn */
+      var h = function (e) { fn(e.detail || {}, e); };
+      d.addEventListener('fx:' + name, h);
+      return function () { d.removeEventListener('fx:' + name, h); };
+    },
+    emit: function (name, detail) {                                    /* name WITHOUT the 'fx:' prefix */
+      detail = detail || {}; var s = FX.state;
+      if (name === 'section') s.section = detail.id;
+      else if (name === 'theme') s.theme = detail.theme;
+      else if (name === 'chat') s.chatOpen = !!detail.open;
+      else if (name === 'intro' && detail.phase === 'done') s.introDone = true;
+      else if (name === 'overlay') {
+        if (detail.open) { s.overlay = detail.kind; s.overlayId = detail.id || null; }
+        else if (s.overlay === detail.kind) { s.overlay = null; s.overlayId = null; }
+        cl.toggle('fx-overlay-open', !!s.overlay);
+      }
+      if (FX.debug) console.log('[fx]', name, detail);
+      d.dispatchEvent(new CustomEvent('fx:' + name, { detail: detail }));
+    },
+    _scrollSubs: [], _pointerSubs: [],
+    onScroll: function (fn) { FX._scrollSubs.push(fn); try { fn(FX.scroll); } catch (e) {} },
+    onPointer: function (fn) { FX._pointerSubs.push(fn); },
+    markReady: function (m, extra) { FX.ready[m] = true; var dt = { module: m }; if (extra) for (var k in extra) dt[k] = extra[k]; FX.emit('ready', dt); },
+    openChat: function (source) { FX._chatOpener = source || null; var b = d.getElementById('ai-chat-toggle'); if (b && !FX.state.chatOpen) b.click(); },  /* replaced by script.js */
+    closeChat: function () { var b = d.getElementById('ai-chat-close'); if (b && FX.state.chatOpen) b.click(); },                                         /* replaced by script.js */
+    log: function () { if (FX.debug) console.log.apply(console, ['[fx]'].concat([].slice.call(arguments))); }
+  };
+
+  cl.add('fx-js', 'fx-tier-' + tier, fine ? 'fx-fine' : 'fx-touch');
+  if (!enabled) cl.add('fx-off');
+  if (reduced) cl.add('fx-reduced'); else if (enabled) cl.add('fx-motion');
+  if (enabled && !reduced && !flags.noreveal) cl.add('fx-reveal');
+  if (enabled && !reduced && !location.hash && de.getAttribute('data-page') === 'home' && !sget('fx-intro-seen')) { cl.add('fx-intro'); sset('fx-intro-seen', '1'); }   /* the intro plays on Home only */
+  if (FX.debug) cl.add('fx-debug');
+
+  /* Warm three.js only when 3D may be used (no WebGL probe here, to keep boot cheap) */
+  if (enabled && !flags.no3d && !conn.saveData && !(nav.deviceMemory && nav.deviceMemory <= 2)) {
+    var l = d.createElement('link'); l.rel = 'modulepreload'; l.crossOrigin = 'anonymous';
+    l.href = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'; d.head.appendChild(l);
+  }
+
+  /* Shared pointer state: the ONLY window pointermove listener on the site */
+  w.addEventListener('pointermove', function (e) {
+    var P = FX.pointer; P.x = e.clientX; P.y = e.clientY; P.type = e.pointerType || 'mouse'; P.moved = true; P.t = e.timeStamp;
+    P.nx = (e.clientX / w.innerWidth) * 2 - 1; P.ny = (e.clientY / w.innerHeight) * 2 - 1;
+    for (var i = 0; i < FX._pointerSubs.length; i++) { try { FX._pointerSubs[i](P, e); } catch (err) { if (FX.debug) console.error(err); } }
+  }, { passive: true });
+  w.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') { FX.pointer.tapX = e.clientX; FX.pointer.tapY = e.clientY; FX.pointer.t = e.timeStamp; }
+  }, { passive: true, capture: true });
+
+  /* Shared scroll state: the ONLY window scroll listener on the site (rAF-throttled) */
+  var S = FX.scroll, lastY = S.y, ticking = false, idleT = 0;
+  function measure() { S.max = Math.max(1, de.scrollHeight - w.innerHeight); }
+  function frame() {
+    ticking = false; var y = w.scrollY || 0;
+    S.vy = y - lastY; if (S.vy) S.dir = S.vy > 0 ? 1 : -1; lastY = y;
+    S.y = y; S.p = Math.min(1, Math.max(0, y / S.max)); S.scrolling = true;
+    for (var i = 0; i < FX._scrollSubs.length; i++) { try { FX._scrollSubs[i](S); } catch (err) { if (FX.debug) console.error(err); } }
+    clearTimeout(idleT); idleT = setTimeout(function () { S.vy = 0; S.scrolling = false; }, 120);
+  }
+  w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+
+  /* Layout notifications (debounced 150ms) */
+  var lT = 0, lReason = 'resize';
+  function layout(reason) { lReason = reason; clearTimeout(lT); lT = setTimeout(function () { measure(); FX.emit('layout', { reason: lReason }); }, 150); }
+  w.addEventListener('resize', function () { layout('resize'); });
+  d.addEventListener('fx:layout', measure);
+  d.addEventListener('visibilitychange', function () { FX.emit('visibility', { visible: !d.hidden }); });
+  d.addEventListener('DOMContentLoaded', function () {
+    measure();
+    if (w.ResizeObserver) new ResizeObserver(function () { layout('body'); }).observe(d.body);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { layout('fonts'); });
+    setTimeout(function () { if (!FX.ready.scroll) { cl.remove('fx-reveal'); FX.log('reveal safety net fired'); } }, 3000);
+  });
+  w.addEventListener('load', function () { layout('load'); });
+
+  /* Live OS reduced-motion changes (only when not forced by ?motion=) */
+  if (!motionParam && w.matchMedia) {
+    var m = w.matchMedia('(prefers-reduced-motion: reduce)');
+    var h = function (e) {
+      FX.reducedMotion = e.matches; FX.motion = enabled && !e.matches;
+      cl.toggle('fx-reduced', e.matches); cl.toggle('fx-motion', FX.motion);
+      if (e.matches) cl.remove('fx-reveal', 'fx-intro');
+      FX.emit('motion', { reducedMotion: e.matches });
+    };
+    if (m.addEventListener) m.addEventListener('change', h); else if (m.addListener) m.addListener(h);
+  }
+})();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/scroll-fx.css">
+    <link rel="stylesheet" href="css/scroll-scenes.css">
+    <link rel="stylesheet" href="css/contact-form.css">
+    <link rel="stylesheet" href="css/mascot.css">
+    <link rel="stylesheet" href="css/cursor.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Global sky: base, mood layers, stars, ambient clouds, grain (decorative) -->
+    <div id="fx-bg" data-mood="violet" aria-hidden="true">
+        <div class="fx-bg-mood" data-mood="violet"></div>
+        <div class="fx-bg-mood" data-mood="magenta"></div>
+        <div class="fx-bg-mood" data-mood="aurora"></div>
+        <div class="fx-bg-mood" data-mood="ember"></div>
+        <div class="fx-bg-stars"></div>
+        <div class="fx-bg-clouds"><span></span><span></span><span></span></div>
+        <div class="fx-bg-grain"></div>
+    </div>
+
+
+    <!-- Fixed Navigation (one link per page; Contact is on every page) -->
+    <!-- Dims the page behind the phone menu; tapping it closes the menu (script.js) -->
+    <div class="nav-scrim" hidden></div>
+    <nav class="navbar" aria-label="Main">
+        <div class="nav-container">
+            <a class="logo" href="./" aria-label="Rodmina Jhoy Ibe, home">RJI</a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="./" class="nav-link"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+                <li><a href="about.html" class="nav-link active" aria-current="page"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
+                <li><a href="experience.html" class="nav-link"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Experience</span></a></li>
+                <li><a href="projects.html" class="nav-link"><i class="fas fa-diagram-project" aria-hidden="true"></i><span>Projects</span></a></li>
+                <li><a href="articles.html" class="nav-link"><i class="fas fa-pen-nib" aria-hidden="true"></i><span>Articles</span></a></li>
+                <li><a href="gallery.html" class="nav-link"><i class="fas fa-images" aria-hidden="true"></i><span>Gallery</span></a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
+            </ul>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="fx-progress" aria-hidden="true"></div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+
+    <!-- Page header -->
+    <header class="page-hero">
+        <div class="container">
+            <p class="section-eyebrow page-hero-eyebrow">About</p>
+            <h1 class="page-hero-title">Hi, I'm Rodmina</h1>
+            <p class="page-lead">IT student, aspiring Solutions Architect, and cloud community builder.</p>
+            <nav class="page-jumps" aria-label="On this page">
+                <a href="#about" class="page-jump"><i class="fas fa-user" aria-hidden="true"></i>About me</a>
+                <a href="#tech" class="page-jump"><i class="fas fa-laptop-code" aria-hidden="true"></i>Tech stack</a>
+                <a href="#certificates" class="page-jump"><i class="fas fa-certificate" aria-hidden="true"></i>Certificates</a>
+                <a href="#hobbies" class="page-jump"><i class="fas fa-heart" aria-hidden="true"></i>Hobbies</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section" data-fx-mood="violet">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">01</span>Who I am</p>
+            <h2 class="section-title">About Me</h2>
+            <div class="bento-grid about-grid">
+                <div class="bento-card large">
+                    <div class="card-icon"><i class="fas fa-user"></i></div>
+                    <h3>Introduction</h3>
+                    <p>Hello! I'm Rodmina Jhoy Ibe, an enthusiastic IT student with a passion for solutions architecture and technology innovation. I thrive on learning new technologies and applying them to create meaningful solutions. As an ambassador for various tech communities, I enjoy sharing knowledge and fostering collaboration among tech enthusiasts.</p>
+                    <p>My journey in tech is driven by curiosity and a commitment to continuous learning. I believe in the power of technology to transform lives and am dedicated to staying at the forefront of innovation.</p>
+                </div>
+                <div class="bento-card accent">
+                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Education</h3>
+                    <p><strong>Information Technology</strong></p>
+                    <p>Currently pursuing my degree with focus on Cloud Computing, Web Development, and Software Engineering</p>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Goal</h3>
+                    <p>To become a skilled solutions architect and contribute to innovative tech solutions that make a difference</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="section bg-alt" data-fx-mood="violet">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">02</span>Tools I use</p>
+            <h2 class="section-title">Tech Stack</h2>
+            <div class="bento-grid tech-grid">
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Frontend</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">TypeScript</span>
+                    </div>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-server"></i></div>
+                    <h3>Backend</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">SQL</span>
+                    </div>
+                </div>
+                <div class="bento-card large-horizontal">
+                    <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>DevOps & Cloud</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">AWS</span>
+                        <span class="tech-tag">Azure</span>
+                        <span class="tech-tag">GitHub Actions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="section" data-fx-mood="aurora">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">03</span>Credentials</p>
+            <h2 class="section-title">Certificates & Achievements</h2>
+            <div class="bento-grid certificates-grid">
+                <div class="bento-card large-horizontal">
+                    <div class="card-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>TESDA NC2 Certification</h3>
+                    <p>Technical Education and Skills Development Authority - National Certificate Level II</p>
+                    <p class="cert-description">This certification validates my technical competency and skills in the ICT field, demonstrating proficiency in essential technical areas.</p>
+                </div>
+                <div class="bento-card">
+                    <div class="card-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Continuous Learning</h3>
+                    <p>Actively pursuing additional certifications in cloud computing and web development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section id="hobbies" class="section bg-alt" data-fx-mood="ember">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">04</span>Interests</p>
+            <h2 class="section-title">Hobbies & Interests</h2>
+            <div class="bento-grid hobbies-grid">
+                <div class="bento-card large">
+                    <div class="card-icon"><i class="fas fa-laptop"></i></div>
+                    <h3>Tech Hobbies</h3>
+                    <div class="hobbies-list">
+                        <div class="hobby-item">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Attending Tech Events & Conferences</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-book-reader"></i>
+                            <span>Learning New Skills & Technologies</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-search"></i>
+                            <span>Exploring Tech Fields & Innovations</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-code"></i>
+                            <span>Building Websites & Applications</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-robot"></i>
+                            <span>Prompt Engineering & AI Exploration</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-flask"></i>
+                            <span>Experimenting with New Technologies</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bento-card accent">
+                    <div class="card-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Beyond Tech</h3>
+                    <div class="hobbies-list">
+                        <div class="hobby-item">
+                            <i class="fas fa-book"></i>
+                            <span>Reading</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-music"></i>
+                            <span>Music</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-camera"></i>
+                            <span>Photography</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-hiking"></i>
+                            <span>Exploring Nature</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-alt" data-fx-mood="ember">
+        <div class="container">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">05</span>Say hello</p>
+            <h2 class="section-title">Let's work together</h2>
+            <div class="bento-grid contact-grid">
+                <div class="bento-card large">
+                    <div class="card-icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Get In Touch</h3>
+                    <p>I'm always open to discussing new opportunities, collaborations, or just having a chat about technology!</p>
+                    <div data-contact-form></div>
+                    <p class="contact-email-row">
+                    <a href="mailto:rodminaibe45@gmail.com" class="contact-email">
+                        <i class="fas fa-paper-plane"></i>
+                        rodminaibe45@gmail.com
+                    </a>
+                    </p>
+                </div>
+                <div class="bento-card social-card">
+                    <h3>Social Links</h3>
+                    <div class="social-links">
+                        <a href="https://github.com/mochatakahashi" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/rodmina-ibe" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://www.facebook.com/rodminajhoy.ibe.735" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="https://www.instagram.com/rdmnjh.b_/" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@rodminajhoyibe" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-tiktok"></i>
+                            <span>TikTok</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Rodmina Jhoy Ibe. All rights reserved.</p>
+            <p>Built with passion for technology</p>
+        </div>
+    </footer>
+
+    <!-- AI Chat Assistant -->
+    <div id="ai-chat-widget">
+        <button type="button" id="ai-chat-toggle" class="ai-chat-btn" aria-label="Open AI Chat" aria-expanded="false" aria-controls="ai-chat-panel">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div id="ai-chat-panel" class="ai-chat-panel hidden" role="dialog" aria-label="AI Chat Assistant">
+            <div class="ai-chat-header">
+                <h3>Ask me anything!</h3>
+                <button type="button" id="ai-chat-close" class="ai-close-btn" aria-label="Close chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <iframe
+                data-src="https://cdn.botpress.cloud/webchat/v3.5/shareable.html?configUrl=https://files.bpcontent.cloud/2025/12/21/07/20251221071445-63MDJOTS.json"
+                style="width: 100%; height: 100%; border: none;"
+                title="AI Chat Assistant"
+            ></iframe>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script src="js/contact-form.js" defer></script>
+    <script src="js/scroll-scenes.js" defer></script>
+    <script src="js/scroll-fx.js" defer></script>
+    <script src="js/sound.js" defer></script>
+    <script src="js/cursor.js" defer></script>
+    <script type="module" src="js/mascot.js"></script>
+</body>
+</html>

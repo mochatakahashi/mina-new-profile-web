@@ -1,0 +1,6 @@
+# Files that hold keys or passwords never go to GitHub
+.env
+.env.*
+*.pem
+*.key
+.vercel/

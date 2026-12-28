@@ -1,0 +1,139 @@
+/* =========================================================================
+   scroll-scenes.css — looks for js/scroll-scenes.js.
+   The plain layouts come first; .is-live / .is-pan are added by the script.
+   ========================================================================= */
+
+/* ---------- 1. Story: stars that connect into a cloud ---------- */
+.story {
+    position: relative;
+    z-index: var(--z-content);
+    --draw: 1;
+    --glow: 1;
+}
+.story-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    padding: var(--section-pad-block) var(--container-pad);
+    overflow: clip;
+}
+.story-sky {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(1120px, 94vw, 150vh);
+    height: auto;
+    overflow: visible;
+    opacity: .4;
+    pointer-events: none;
+}
+.story-lines {
+    position: relative;
+    display: grid;
+    gap: 1.75rem;
+    max-width: min(17em, 100%);
+    font: 600 clamp(1.5rem, 1rem + 2.3vw, 2.75rem)/1.22 var(--font-display);
+    letter-spacing: -.02em;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--text-1);
+}
+.story-line em { font-style: normal; color: var(--accent-2); }
+
+.story-line-path {
+    fill: none;
+    stroke: var(--accent-1);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--draw));
+}
+.story-fill { fill: url(#story-glow); opacity: var(--glow); }
+.story-star { opacity: clamp(.22, calc((var(--draw) - var(--at)) * 16), 1); }
+.story-star .halo { fill: url(#story-halo); }
+.story-star .core { fill: var(--text-1); }
+.story-glow-a { stop-color: var(--neb-purple); }
+.story-glow-b { stop-color: var(--neb-magenta); }
+.story-halo-c { stop-color: var(--glow-pink); }
+
+/* Pinned while it plays */
+.story.is-live { height: 330vh; height: 330svh; }
+.story.is-live .story-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding-block: 0;
+}
+.story.is-live .story-sky { opacity: 1; }
+.story.is-live .story-line { grid-area: 1 / 1; align-self: center; will-change: transform, opacity; }
+.story.is-live .story-word { opacity: clamp(.16, calc(var(--lit, 0) - var(--w)), 1); }
+
+/* The words sit in the wide lower part of the cloud */
+@media (min-width: 769px) {
+    .story.is-live .story-lines { margin-top: min(11vh, 8vw); }
+}
+
+/* Phones: the cloud sits above the words instead of around them */
+@media (max-width: 768px) {
+    .story.is-live .story-stage { align-content: center; gap: 2rem; }
+    .story.is-live .story-sky { position: static; margin: 0; width: min(96vw, 560px); }
+    .story.is-live .story-lines { min-height: 9.5rem; }
+}
+
+/* ---------- 2. Sideways cards ---------- */
+.is-pan { padding-block: 0; }
+.is-pan .pan-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: var(--nav-offset);
+    overflow: clip;
+}
+.is-pan .pan-stage > .container { width: 100%; max-width: none; padding-inline: 0; }
+.is-pan .section-title { margin-bottom: 2.25rem; }
+.is-pan .bento-grid {
+    display: flex;
+    width: max-content;
+    padding-inline: max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+    will-change: transform;
+}
+.is-pan .bento-grid > .bento-card { flex: 0 0 clamp(290px, 26vw, 380px); }
+.is-pan .bento-grid > .bento-card.large { flex-basis: clamp(410px, 37vw, 560px); }
+
+/* ---------- 4. Outline words drifting behind section titles ---------- */
+.section:has(> .ghost-title) { overflow-x: clip; }
+.ghost-title {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: calc(var(--section-pad-block) + 3.1rem - .5em);
+    transform: translate3d(-50%, 0, 0);
+    font: 700 clamp(4.5rem, 14vw, 12.5rem)/1 var(--font-display);
+    letter-spacing: -.04em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(196, 177, 255, .13);
+    pointer-events: none;
+    user-select: none;
+}
+.ghost-title::before { content: attr(data-text); }
+.page-hero + .section > .ghost-title { top: calc(clamp(3rem, 2rem + 3vw, 5rem) + 3.1rem - .5em); }
+@media (max-width: 768px) { .ghost-title { display: none; } }   /* too busy behind a full-width title */
+[data-theme="light"] .ghost-title { -webkit-text-stroke-color: rgba(109, 40, 217, .12); }
+
+/* ---------- Print: everything back in the normal flow ---------- */
+@media print {
+    .ghost-title, .story-sky { display: none !important; }
+    .story.is-live, .is-pan { height: auto !important; }
+    .story.is-live .story-stage, .is-pan .pan-stage { position: static; height: auto; }
+    .story.is-live .story-line { grid-area: auto; opacity: 1 !important; transform: none !important; }
+    .story.is-live .story-word { opacity: 1; }
+    .is-pan .bento-grid { flex-wrap: wrap; width: auto; transform: none !important; }
+    .page-hero .container { opacity: 1 !important; transform: none !important; }
+}
