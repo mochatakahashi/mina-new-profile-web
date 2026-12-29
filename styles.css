@@ -1007,6 +1007,11 @@ html.fx-motion :is(.btn-primary, .expand-button, .contact-email):hover::after {
 .highlights-grid,
 .side-quests-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
+/* A last card alone in its row takes the whole row, so there is no empty space */
+@media (min-width: 1025px) {
+  .side-quests-grid > .bento-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+}
+
 .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .gallery-grid {

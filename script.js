@@ -686,5 +686,8 @@
         }
     });
 
+    /* ---------- Footer year ---------- */
+    doc.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
     FX.markReady('core');
 })();
