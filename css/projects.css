@@ -2,19 +2,20 @@
    projects.css — Projects page only
    ========================================================================= */
 .page-hero { padding-bottom: 2rem; }      /* no jump links here, so give the intro text some room */
-.project-intro { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.project-intro .tech-tags { margin-top: 1.25rem; }
-.project-role-list { margin: .75rem 0 0; padding-left: 1.1rem; color: var(--text-2); }
-.project-role-list li { margin-bottom: .5rem; line-height: 1.55; }
-@media (max-width: 1024px) {
-    .project-intro { grid-template-columns: minmax(0, 1fr); }
-    .project-intro > .bento-card.large { grid-column: auto; }
-}
 
-/* ---------- What the app does ---------- */
-.project-features { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--grid-gap); }
-@media (max-width: 1024px) { .project-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 699.98px) { .project-features { grid-template-columns: minmax(0, 1fr); } }
+/* ---------- Project cards: the whole card opens its pop-up ---------- */
+.projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-card { display: flex; flex-direction: column; cursor: pointer; }
+.project-card .tech-tags { margin-bottom: 1.5rem; }
+@media (max-width: 768px) { .projects-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Project pop-ups ---------- */
+.project-modal .modal-body > p { line-height: 1.7; }
+.project-modal .modal-body h3 { margin: 2rem 0 1rem; }
+.project-modal .experience-role:first-child { margin-top: 0; }
+.project-points { display: grid; gap: 1rem; }
+.project-points .experience-item { margin-bottom: 0; }
+@media (min-width: 700px) { .project-points.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- Invitation ---------- */
 .project-next { text-align: center; }

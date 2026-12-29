@@ -242,129 +242,164 @@
         </div>
     </header>
 
-    <!-- LearnWithCapy -->
-    <section id="projects" class="section" data-fx-mood="aurora">
+    <!-- Projects: short cards; each one opens a pop-up with the full story -->
+    <section id="projects" class="section" data-fx-mood="violet">
         <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">01</span>Featured project · 2023</p>
-            <h2 class="section-title">LearnWithCapy</h2>
-            <div class="bento-grid project-intro">
-                <div class="bento-card large">
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">01</span>Open one for the full story</p>
+            <h2 class="section-title">Featured projects</h2>
+            <div class="bento-grid projects-grid">
+                <div class="bento-card project-card" data-opens-popup>
+                    <div class="card-icon"><i class="fas fa-qrcode"></i></div>
+                    <p class="highlight-kicker">Cloud project · 2026</p>
+                    <h3>Event Tracker</h3>
+                    <p>An event app for AWS Student Builder Group – APC, with QR passes, one-scan check-in, stamps and certificates. I built the whole app and its AWS setup on my own.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">AWS</span>
+                    </div>
+                    <button type="button" class="expand-button" id="open-event-tracker-modal" aria-haspopup="dialog" aria-label="See more about Event Tracker">
+                        <span>See More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="bento-card project-card" data-opens-popup>
                     <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h3>Why we built it</h3>
-                    <p>This project was born from our own struggles as students. We wanted a more organized place to study, and an easier way for teachers to manage class activities. So we designed two sides of one app: a stress-free study space for students, and a management dashboard for teachers. <strong>It won the Best in Research Award</strong> at Arellano University.</p>
+                    <p class="highlight-kicker">Research project · 2023</p>
+                    <h3>LearnWithCapy</h3>
+                    <p>A gamified study app for students and teachers, with quizzes, mini games and a planner. <strong>It won the Best in Research Award</strong> at Arellano University.</p>
                     <div class="tech-tags">
                         <span class="tech-tag">Java</span>
                         <span class="tech-tag">Firebase</span>
                         <span class="tech-tag">UI/UX design</span>
-                        <span class="tech-tag">Project management (SDLC)</span>
                     </div>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-user-tie"></i></div>
-                    <h3>My role</h3>
-                    <p class="side-quest-role">Project Manager &amp; Frontend Contributor</p>
-                    <ul class="project-role-list">
-                        <li>Scoped which features were achievable and worth building</li>
-                        <li>Designed the navigation and the mobile layouts</li>
-                        <li>Added the feedback system used to plan the next version</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- What the app does -->
-            <div class="bento-grid project-features">
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-house"></i></div>
-                    <h3>Everything in one place</h3>
-                    <p>The student dashboard opens on guides, features and tutorials. The to-do list, schedule, quizzes and games are one tap away in the menu.</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-gamepad"></i></div>
-                    <h3>Study breaks that still teach</h3>
-                    <p>Three mini games fight study fatigue without leaving the app: Run Capybara (a platformer), Sudoku (logic) and Jumble Words (vocabulary).</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-list-check"></i></div>
-                    <h3>A planner students will use</h3>
-                    <p>A weekly class schedule, plus a to-do list where every task has a title, a description and a deadline.</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-clipboard-question"></i></div>
-                    <h3>Paperless quizzes for teachers</h3>
-                    <p>Teachers host quizzes with their own deadlines. Students join with a unique PIN code.</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-fish"></i></div>
-                    <h3>The aquarium name picker</h3>
-                    <p>Calling on someone in class becomes a small show: add the names, press start, and let the aquarium choose.</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-star"></i></div>
-                    <h3>A built-in feedback loop</h3>
-                    <p>Star ratings and comments collect bug reports and feature requests for the next version.</p>
+                    <button type="button" class="expand-button" id="open-learnwithcapy-modal" aria-haspopup="dialog" aria-label="See more about LearnWithCapy">
+                        <span>See More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- AWS SBG-APC Event Tracker -->
-    <section id="event-tracker" class="section" data-fx-mood="violet">
-        <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">02</span>Cloud project · 2026</p>
-            <h2 class="section-title">Event Tracker</h2>
-            <div class="bento-grid project-intro">
-                <div class="bento-card large">
-                    <div class="card-icon"><i class="fas fa-qrcode"></i></div>
-                    <h3>One pass for every event</h3>
-                    <p>I built this for AWS Student Builder Group – APC. Members register and get their own QR pass, check in with one scan, collect session stamps and receive a certificate. Officers approve sign-ups, manage waitlists and share out tasks in the same app.</p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">TypeScript</span>
-                        <span class="tech-tag">AWS Lambda</span>
-                        <span class="tech-tag">Amazon DynamoDB</span>
-                        <span class="tech-tag">Amazon S3</span>
-                        <span class="tech-tag">Amazon CloudFront</span>
-                        <span class="tech-tag">Amazon SES</span>
-                        <span class="tech-tag">AWS CloudFormation</span>
-                    </div>
-                    <a href="https://www.apcsbg.org/" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-arrow-up-right-from-square"></i> Open the app
-                    </a>
+    <!-- Event Tracker: opens from its card (script.js) -->
+    <div class="modal project-modal" id="event-tracker-modal" role="dialog" aria-modal="true" aria-labelledby="event-tracker-modal-title" aria-hidden="true">
+        <div class="modal-overlay" id="event-tracker-modal-overlay"></div>
+        <div class="modal-content">
+            <button type="button" class="modal-close" id="close-event-tracker-modal" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-qrcode"></i></div>
+                <h2 id="event-tracker-modal-title">Event Tracker</h2>
+            </div>
+            <div class="modal-body">
+                <p>I built this for AWS Student Builder Group – APC. Members register and get their own QR pass, check in with one scan, collect session stamps and receive a certificate. Officers approve sign-ups, manage waitlists and share out tasks in the same app.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">AWS Lambda</span>
+                    <span class="tech-tag">Amazon DynamoDB</span>
+                    <span class="tech-tag">Amazon S3</span>
+                    <span class="tech-tag">Amazon CloudFront</span>
+                    <span class="tech-tag">Amazon SES</span>
+                    <span class="tech-tag">AWS CloudFormation</span>
                 </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-user-gear"></i></div>
-                    <h3>My role</h3>
-                    <p class="side-quest-role">Full-Stack Developer &amp; Student Builder Group Lead</p>
-                    <ul class="project-role-list">
+                <a href="https://www.apcsbg.org/" target="_blank" rel="noopener" class="card-link">
+                    <i class="fas fa-arrow-up-right-from-square"></i> Open the app
+                </a>
+                <h3><i class="fas fa-user-gear"></i> My role</h3>
+                <div class="experience-item highlight">
+                    <p class="experience-role">Full-Stack Developer &amp; Student Builder Group Lead</p>
+                    <ul>
                         <li>Built the whole app and its AWS setup on my own</li>
                         <li>Managed the event day it was put to the test</li>
                         <li>Wrote about what went wrong and how I fixed it</li>
                     </ul>
                 </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-users"></i></div>
-                    <h3>A busy first day</h3>
-                    <p>More than 100 people used it to check in and collect stamps at Tech Barangay on November 14.</p>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-cloud-arrow-up"></i></div>
-                    <h3>Back online the same day</h3>
-                    <p>The day after, its first host paused the app for passing the free plan's limit. I moved it to AWS, and it was live again that evening.</p>
-                    <a href="https://tutorialsdojo.ai/blogs/building-student-org-event-tracker-aws" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-book-open"></i> Read the story
-                    </a>
-                </div>
-                <div class="bento-card">
-                    <div class="card-icon"><i class="fas fa-database"></i></div>
-                    <h3>Far fewer database reads</h3>
-                    <p>Every refresh was reading the whole table. With two new indexes, the main screens read only what they need.</p>
-                    <a href="https://builder.aws.com/content/3MWyOAH0iw9zek1JuShzDHnC3Hu/what-our-student-event-taught-me-about-dynamodb-reads" target="_blank" rel="noopener" class="card-link">
-                        <i class="fas fa-book-open"></i> Read about the fix
-                    </a>
+                <h3><i class="fas fa-bolt"></i> Put to the test</h3>
+                <div class="project-points">
+                    <div class="experience-item">
+                        <h4><i class="fas fa-users"></i> A busy first day</h4>
+                        <p>More than 100 people used it to check in and collect stamps at Tech Barangay on November 14.</p>
+                    </div>
+                    <div class="experience-item">
+                        <h4><i class="fas fa-cloud-arrow-up"></i> Back online the same day</h4>
+                        <p>The day after, its first host paused the app for passing the free plan's limit. I moved it to AWS, and it was live again that evening.</p>
+                        <a href="https://tutorialsdojo.ai/blogs/building-student-org-event-tracker-aws" target="_blank" rel="noopener" class="card-link">
+                            <i class="fas fa-book-open"></i> Read the story
+                        </a>
+                    </div>
+                    <div class="experience-item">
+                        <h4><i class="fas fa-database"></i> Far fewer database reads</h4>
+                        <p>Every refresh was reading the whole table. With two new indexes, the main screens read only what they need.</p>
+                        <a href="https://builder.aws.com/content/3MWyOAH0iw9zek1JuShzDHnC3Hu/what-our-student-event-taught-me-about-dynamodb-reads" target="_blank" rel="noopener" class="card-link">
+                            <i class="fas fa-book-open"></i> Read about the fix
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+
+    <!-- LearnWithCapy: opens from its card (script.js) -->
+    <div class="modal project-modal" id="learnwithcapy-modal" role="dialog" aria-modal="true" aria-labelledby="learnwithcapy-modal-title" aria-hidden="true">
+        <div class="modal-overlay" id="learnwithcapy-modal-overlay"></div>
+        <div class="modal-content">
+            <button type="button" class="modal-close" id="close-learnwithcapy-modal" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h2 id="learnwithcapy-modal-title">LearnWithCapy</h2>
+            </div>
+            <div class="modal-body">
+                <p>This project was born from our own struggles as students. We wanted a more organized place to study, and an easier way for teachers to manage class activities. So we designed two sides of one app: a stress-free study space for students, and a management dashboard for teachers. <strong>It won the Best in Research Award</strong> at Arellano University.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">Firebase</span>
+                    <span class="tech-tag">UI/UX design</span>
+                    <span class="tech-tag">Project management (SDLC)</span>
+                </div>
+                <h3><i class="fas fa-user-gear"></i> My role</h3>
+                <div class="experience-item highlight">
+                    <p class="experience-role">Project Manager &amp; Frontend Contributor</p>
+                    <ul>
+                        <li>Scoped which features were achievable and worth building</li>
+                        <li>Designed the navigation and the mobile layouts</li>
+                        <li>Added the feedback system used to plan the next version</li>
+                    </ul>
+                </div>
+                <h3><i class="fas fa-puzzle-piece"></i> What it does</h3>
+                <div class="project-points two">
+                    <div class="experience-item">
+                        <h4><i class="fas fa-house"></i> Everything in one place</h4>
+                        <p>The student dashboard opens on guides, features and tutorials. The to-do list, schedule, quizzes and games are one tap away in the menu.</p>
+                    </div>
+                    <div class="experience-item">
+                        <h4><i class="fas fa-gamepad"></i> Study breaks that still teach</h4>
+                        <p>Three mini games fight study fatigue without leaving the app: Run Capybara (a platformer), Sudoku (logic) and Jumble Words (vocabulary).</p>
+                    </div>
+                    <div class="experience-item">
+                        <h4><i class="fas fa-list-check"></i> A planner students will use</h4>
+                        <p>A weekly class schedule, plus a to-do list where every task has a title, a description and a deadline.</p>
+                    </div>
+                    <div class="experience-item">
+                        <h4><i class="fas fa-clipboard-question"></i> Paperless quizzes for teachers</h4>
+                        <p>Teachers host quizzes with their own deadlines. Students join with a unique PIN code.</p>
+                    </div>
+                    <div class="experience-item">
+                        <h4><i class="fas fa-fish"></i> The aquarium name picker</h4>
+                        <p>Calling on someone in class becomes a small show: add the names, press start, and let the aquarium choose.</p>
+                    </div>
+                    <div class="experience-item">
+                        <h4><i class="fas fa-star"></i> A built-in feedback loop</h4>
+                        <p>Star ratings and comments collect bug reports and feature requests for the next version.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Invitation: opens the contact form on "A problem to solve" -->
     <section id="next-project" class="section bg-alt" data-fx-mood="magenta">
@@ -378,7 +413,7 @@
     <!-- Contact Section -->
     <section id="contact" class="section bg-alt" data-fx-mood="ember">
         <div class="container">
-            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">03</span>Say hello</p>
+            <p class="section-eyebrow" aria-hidden="true"><span class="section-eyebrow-num">02</span>Say hello</p>
             <h2 class="section-title">Let's work together</h2>
             <div class="bento-grid contact-grid">
                 <div class="bento-card large">

@@ -45,7 +45,7 @@
           text: 'Rodmina writes event recaps, technical write-ups and AI news for Tutorials Dojo, Kaka Computer and AWS Builder Center.' },
         { match: /\b(projects?|built|build|apps?|capy\w*|learnwithcapy|portfolio)\b/i,
           chip: 'What has Rodmina built?', page: 'projects',
-          text: 'Two projects so far! LearnWithCapy (2023) is a gamified study app that won Best in Research; Rodmina managed the project and led the UI/UX design. The Event Tracker (2026) gives members of AWS Student Builder Group – APC a QR pass for events, and Rodmina built the whole app alone on AWS.' },
+          text: 'Two projects so far! The Event Tracker (2026) gives members of AWS Student Builder Group – APC a QR pass for events, and Rodmina built the whole app alone on AWS. LearnWithCapy (2023) is a gamified study app that won Best in Research; Rodmina managed the project and led the UI/UX design.' },
         { match: /\b(awards?|achievements?|won|win|prize|first place)\b/i, page: 'experience',
           text: 'Rodmina won First Place in the Whoscall x Gogolook Ambassador Program 2024, and LearnWithCapy won Best in Research at Arellano University. AWS Student Builder Group – APC, which Rodmina leads, also earned 1st place awards in 2026.' },
         { match: /\b(events?|volunteer\w*|hackathons?|gigs?|side quests?|ambassador\w*|experiences?)\b/i, page: 'experience',
