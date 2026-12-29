@@ -254,7 +254,7 @@
         });
     });
 
-    /* ---------- Modals (one setup for all three) ---------- */
+    /* ---------- Modals (one setup for all of them) ---------- */
     const modals = [];
     const FOCUSABLE = 'a[href], button:not([disabled])';
 
@@ -294,6 +294,9 @@
         };
 
         if (openBtn) openBtn.addEventListener('click', open);
+        // Project cards open from anywhere on the card, not only from the button
+        const card = openBtn && openBtn.closest('[data-opens-popup]');
+        if (card) card.addEventListener('click', (e) => { if (!e.target.closest('a, button')) open(); });
         if (closeBtn) closeBtn.addEventListener('click', close);
         if (overlay) overlay.addEventListener('click', close);
         modals.push({ modal, isOpen, close });
@@ -303,7 +306,9 @@
     [
         ['ambassador-modal', 'open-ambassador-modal', 'close-modal', 'modal-overlay'],
         ['leadership-modal', 'open-leadership-modal', 'close-leadership-modal', 'leadership-modal-overlay'],
-        ['industry-modal', 'open-industry-modal', 'close-industry-modal', 'industry-modal-overlay']
+        ['industry-modal', 'open-industry-modal', 'close-industry-modal', 'industry-modal-overlay'],
+        ['event-tracker-modal', 'open-event-tracker-modal', 'close-event-tracker-modal', 'event-tracker-modal-overlay'],
+        ['learnwithcapy-modal', 'open-learnwithcapy-modal', 'close-learnwithcapy-modal', 'learnwithcapy-modal-overlay']
     ].forEach(([modal, openBtn, closeBtn, overlay]) => setupModal({
         modal: byId(modal), openBtn: byId(openBtn), closeBtn: byId(closeBtn), overlay: byId(overlay)
     }));
@@ -685,6 +690,9 @@
             if (hamburger) hamburger.focus();
         }
     });
+
+    /* ---------- Footer year ---------- */
+    doc.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
     FX.markReady('core');
 })();

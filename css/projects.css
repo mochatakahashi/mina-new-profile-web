@@ -2,108 +2,22 @@
    projects.css — Projects page only
    ========================================================================= */
 .page-hero { padding-bottom: 2rem; }      /* no jump links here, so give the intro text some room */
-.project-intro { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.project-intro .tech-tags { margin-top: 1.25rem; }
-.project-role-list { margin: .75rem 0 0; padding-left: 1.1rem; color: var(--text-2); }
-.project-role-list li { margin-bottom: .5rem; line-height: 1.55; }
-@media (max-width: 1024px) {
-    .project-intro { grid-template-columns: minmax(0, 1fr); }
-    .project-intro > .bento-card.large { grid-column: auto; }
-}
 
-/* ---------- Phone showcase ---------- */
-.showcase { margin-top: clamp(3rem, 2rem + 4vw, 6rem); }
-.showcase-stage { display: none; }                     /* only with the script, on wide screens */
-.showcase-steps { display: grid; gap: 3.5rem; }
-.showcase-step { text-align: center; }
-.showcase-step h3 {
-    margin: 1.5rem 0 .5rem;
-    font: 700 clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem)/1.15 var(--font-display);
-    letter-spacing: -.02em;
-    color: var(--text-1);
-    text-wrap: balance;
-}
-.showcase-step p { max-width: 46ch; margin-inline: auto; color: var(--text-2); font-size: 1.05rem; line-height: 1.65; }
+/* ---------- Project cards: the whole card opens its pop-up ---------- */
+.projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-card { display: flex; flex-direction: column; cursor: pointer; }
+.project-card .tech-tags { margin-bottom: 1.5rem; }
+@media (max-width: 768px) { .projects-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* The pictures are cropped to the phone's edge; the radius follows its corners */
-.showcase-inline img, .showcase-screen { border-radius: 16% / 7.85%; }
-.showcase-inline img {
-    display: block;
-    width: min(230px, 62vw);
-    height: auto;
-    margin-inline: auto;
-    box-shadow: var(--shadow-lg), 0 0 0 1px var(--glass-border);
-}
-
-@media (min-width: 700px) and (max-width: 899.98px) {
-    .showcase-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem 2rem; }
-}
-
-.showcase.is-live {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-}
-.showcase.is-live .showcase-stage {
-    position: sticky;
-    top: var(--nav-offset);
-    display: grid;
-    place-items: center;
-    height: calc(100vh - var(--nav-offset));
-}
-.showcase.is-live .showcase-phone {
-    position: relative;
-    height: min(78%, 620px);
-    aspect-ratio: 484 / 988;
-    will-change: transform;
-}
-.showcase.is-live .showcase-phone::before {
-    content: '';
-    position: absolute;
-    inset: -14% -38%;
-    z-index: -1;
-    background: radial-gradient(closest-side, var(--glow-violet), transparent);
-    opacity: .5;
-}
-.showcase-screen {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity var(--dur-slow) var(--ease-out);
-    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(233, 213, 255, .22);
-}
-.showcase-screen.is-active { opacity: 1; }
-.showcase.is-live .showcase-steps { display: block; }
-.showcase.is-live .showcase-step {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 74vh;
-    text-align: left;
-    opacity: .38;
-    transition: opacity var(--dur-slow) var(--ease-out);
-}
-.showcase.is-live .showcase-step.is-active { opacity: 1; }
-.showcase.is-live .showcase-step h3 { margin-top: 0; }
-.showcase.is-live .showcase-step p { margin-inline: 0; }
-/* The big phone already shows it; the small copy stays for screen readers only */
-.showcase.is-live .showcase-inline {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-}
+/* ---------- Project pop-ups ---------- */
+.project-modal .modal-body > p { line-height: 1.7; }
+.project-modal .modal-body h3 { margin: 2rem 0 1rem; }
+.project-modal .experience-role:first-child { margin-top: 0; }
+.project-points { display: grid; gap: 1rem; }
+.project-points .experience-item { margin-bottom: 0; }
+@media (min-width: 700px) { .project-points.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- Invitation ---------- */
 .project-next { text-align: center; }
 .project-next .section-title { margin-bottom: 0; }
 .project-next .page-lead { margin: 1.25rem auto 2rem; }
-
-@media print {
-    .showcase-stage { display: none !important; }
-    .showcase.is-live { display: block; }
-    .showcase.is-live .showcase-step { min-height: 0; opacity: 1; margin-bottom: 1.5rem; }
-}
