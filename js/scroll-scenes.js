@@ -2,8 +2,7 @@
    scroll-scenes.js — scenes that are driven by the scroll position:
    1. Story (Home): stars connect into a cloud while the lines light up word by word
    2. Sideways cards (Home highlights): the cards glide across while the page is pinned
-   3. Phone showcase (Projects): the phone changes screens as each step is read
-   4. Drifting outline words behind section titles, and page headers that recede
+   3. Drifting outline words behind section titles, and page headers that recede
    Classic deferred script. Uses FX.onScroll / FX.on only (no scroll listeners of its own).
    Every scene is an upgrade: without it the same content is laid out normally.
    ========================================================================= */
@@ -167,48 +166,7 @@
         });
     });
 
-    /* ---------- 3. Phone showcase ---------- */
-    guard('showcase', () => {
-        doc.querySelectorAll('.showcase').forEach(showcase => {
-            const steps = [...showcase.querySelectorAll('.showcase-step')];
-            const screens = [...showcase.querySelectorAll('.showcase-screen')];
-            const phone = showcase.querySelector('.showcase-phone');
-            if (!steps.length || !phone) return;
-            let centres = [], top = 0, height = 1, active = -1;
-
-            const activate = (i) => {
-                if (i === active) return;
-                active = i;
-                steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
-                screens.forEach((s, k) => s.classList.toggle('is-active', k === i));
-            };
-
-            scenes.push({
-                live: false, value: 0,
-                measure() {
-                    this.live = innerWidth >= 900;       // side by side; below that each step shows its own picture
-                    showcase.classList.toggle('is-live', this.live);
-                    if (!this.live) { phone.style.transform = ''; return; }
-                    centres = steps.map(s => pageTop(s) + s.offsetHeight / 2);
-                    top = pageTop(showcase);
-                    height = showcase.offsetHeight;
-                    active = -1;
-                },
-                target: (y) => clamp01((y + innerHeight / 2 - top) / Math.max(1, height)),
-                apply(p) {
-                    const mid = top + p * height;
-                    let best = 0;
-                    centres.forEach((c, i) => { if (Math.abs(c - mid) < Math.abs(centres[best] - mid)) best = i; });
-                    activate(best);
-                    if (FX.motion && FX.tier !== 'low') {
-                        phone.style.transform = `perspective(1200px) rotateY(${((0.5 - p) * 22).toFixed(2)}deg) rotateX(${((p - 0.5) * 6).toFixed(2)}deg)`;
-                    } else phone.style.transform = '';
-                }
-            });
-        });
-    });
-
-    /* ---------- 4. Drifting outline words, receding page headers ---------- */
+    /* ---------- 3. Drifting outline words, receding page headers ---------- */
     guard('ghosts', () => {
         [...doc.querySelectorAll('.section:not(.page-top):not([data-pan])')].forEach((section, i) => {
             const title = section.querySelector('.section-title');
