@@ -1009,7 +1009,11 @@ html.fx-motion :is(.btn-primary, .expand-button, .contact-email):hover::after {
 
 /* A last card alone in its row takes the whole row, so there is no empty space */
 @media (min-width: 1025px) {
-  .side-quests-grid > .bento-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .side-quests-grid > .bento-card:last-child:nth-child(3n + 1),
+  .certificates-grid > .bento-card:last-child:nth-child(3n) { grid-column: 1 / -1; }   /* the first certificate is two columns wide */
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .certificates-grid > .bento-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
